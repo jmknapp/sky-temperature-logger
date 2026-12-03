@@ -1,0 +1,13 @@
+.pio/
+.vscode/
+firmware/build/
+__pycache__/
+*.py[cod]
+.venv/
+android/SkyMonitor/.gradle/
+android/SkyMonitor/build/
+android/SkyMonitor/app/build/
+android/SkyMonitor/local.properties
+android/SkyMonitor/.idea/
+*.uf2
+.DS_Store

@@ -1,0 +1,326 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:2:1-23:12
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\863e010936093b042e6a8b02ea05be9b\transformed\activity-1.9.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9760be08ef69c346f9e6cc6660f8045c\transformed\material3-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\cf9396df07c46e85252fe4b003b6dd99\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c839a673d1e05be1b505b7e0f9854d0a\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dfda418a166e6a9ae2037c59cfbea413\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ad0cb30625904d2a5839d3efdcb92019\transformed\core-ktx-1.15.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\bf2d03d20f9cf4c2664f3f1b084ddf21\transformed\autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0b13e46658684584d29d8f1542ee5bbc\transformed\animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\975ff6b6c4bf2ec8874dc1e719f2855d\transformed\material-ripple-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\59aedfef2c3c20b6d0abd98946493d93\transformed\animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\efcc8c1eaf6b7915ed3e945d6ce17c27\transformed\foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4324ad377e010ab4bf075d8bc809cb17\transformed\foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a292b081ab6e0880a8a4918c2b2ea7c6\transformed\ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c6b76d4b865e1230fa84a315d01805ef\transformed\ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\23cbc388fbc1e51d6752ed7041a53901\transformed\ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ab0dce17b049980d98ea573cca209227\transformed\ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\062a7ec810cdcf62f97863b3ff22c783\transformed\ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4f4ee7d19884ec21d22e158718a49f36\transformed\graphics-path-1.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c7fd03193ecec6bb4f7b941a22b63c35\transformed\lifecycle-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dc42c5ba144d497138e60eace1189820\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a4d617eb15e5f2c9008ed9ade9353dff\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2e648493788710f800d022d8aff3ca7c\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\46506cb4eb9a5e001608cdbd60875974\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\766f859e24f07483fb17621417371d07\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\eb8ecac76986fdfead246e73bad499a9\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7e815529325b951a8df992505bf0ff9c\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\223947ede29e9089f4da169c12728eaa\transformed\material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\6740b70815036fa277166197dfea8133\transformed\ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e8c53563376b53a44b754435f832d7db\transformed\activity-ktx-1.9.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\05e5fc800fb338b92b3d0dc8322dbd5c\transformed\activity-compose-1.9.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e838d70ca176f0ad864bb78c613139b3\transformed\room-ktx-2.8.4\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a9524f7e53276de23312bb1be799fff0\transformed\runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\f57a62e7b3f289772eea2f69f8791d21\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e45be35f3022febb48844d48ac3e47d2\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.github.PhilJay:MPAndroidChart:v3.1.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ba4697dad347489d17f3cf5773309bbe\transformed\MPAndroidChart-v3.1.0\AndroidManifest.xml:2:1-20:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\114b44d42ef9b9300466ba816c8ebd26\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0a0bbc7a0123a5a8626f8481aaf72c87\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\88660fa39131bca73df56191e8435bcf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\18b58394e67efaa829c48c3f7379f911\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9f22634970efe1416f7fd39545f48760\transformed\sqlite-framework\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\b9dd4fe7fde6842bc907701cf1209c6a\transformed\sqlite\AndroidManifest.xml:17:1-22:12
+	package
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:2:11-69
+uses-feature#android.hardware.bluetooth_le
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:4:5-90
+	android:required
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:4:64-87
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:4:19-63
+uses-permission#android.permission.BLUETOOTH_SCAN
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:5:5-120
+	android:usesPermissionFlags
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:5:71-117
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:5:22-70
+uses-permission#android.permission.BLUETOOTH_CONNECT
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:6:5-76
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:6:22-73
+application
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:8:5-22:19
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:8:5-22:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\88660fa39131bca73df56191e8435bcf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\88660fa39131bca73df56191e8435bcf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:12:9-35
+	android:label
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:11:9-41
+	android:icon
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:10:9-62
+	android:allowBackup
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:9:9-35
+	android:theme
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:13:9-51
+activity#com.skytemp.screen.MainActivity
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:14:9-21:20
+	android:exported
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:16:13-36
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:15:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:17:13-20:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:18:17-69
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:18:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:19:17-77
+	android:name
+		ADDED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml:19:27-74
+uses-sdk
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\863e010936093b042e6a8b02ea05be9b\transformed\activity-1.9.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\863e010936093b042e6a8b02ea05be9b\transformed\activity-1.9.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9760be08ef69c346f9e6cc6660f8045c\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9760be08ef69c346f9e6cc6660f8045c\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\cf9396df07c46e85252fe4b003b6dd99\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\cf9396df07c46e85252fe4b003b6dd99\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c839a673d1e05be1b505b7e0f9854d0a\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c839a673d1e05be1b505b7e0f9854d0a\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dfda418a166e6a9ae2037c59cfbea413\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dfda418a166e6a9ae2037c59cfbea413\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ad0cb30625904d2a5839d3efdcb92019\transformed\core-ktx-1.15.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ad0cb30625904d2a5839d3efdcb92019\transformed\core-ktx-1.15.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\bf2d03d20f9cf4c2664f3f1b084ddf21\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\bf2d03d20f9cf4c2664f3f1b084ddf21\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0b13e46658684584d29d8f1542ee5bbc\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0b13e46658684584d29d8f1542ee5bbc\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\975ff6b6c4bf2ec8874dc1e719f2855d\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\975ff6b6c4bf2ec8874dc1e719f2855d\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\59aedfef2c3c20b6d0abd98946493d93\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\59aedfef2c3c20b6d0abd98946493d93\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\efcc8c1eaf6b7915ed3e945d6ce17c27\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\efcc8c1eaf6b7915ed3e945d6ce17c27\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4324ad377e010ab4bf075d8bc809cb17\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4324ad377e010ab4bf075d8bc809cb17\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a292b081ab6e0880a8a4918c2b2ea7c6\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a292b081ab6e0880a8a4918c2b2ea7c6\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c6b76d4b865e1230fa84a315d01805ef\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c6b76d4b865e1230fa84a315d01805ef\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\23cbc388fbc1e51d6752ed7041a53901\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\23cbc388fbc1e51d6752ed7041a53901\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ab0dce17b049980d98ea573cca209227\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ab0dce17b049980d98ea573cca209227\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\062a7ec810cdcf62f97863b3ff22c783\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\062a7ec810cdcf62f97863b3ff22c783\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4f4ee7d19884ec21d22e158718a49f36\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\4f4ee7d19884ec21d22e158718a49f36\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c7fd03193ecec6bb4f7b941a22b63c35\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\c7fd03193ecec6bb4f7b941a22b63c35\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dc42c5ba144d497138e60eace1189820\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\dc42c5ba144d497138e60eace1189820\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a4d617eb15e5f2c9008ed9ade9353dff\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a4d617eb15e5f2c9008ed9ade9353dff\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2e648493788710f800d022d8aff3ca7c\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2e648493788710f800d022d8aff3ca7c\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\46506cb4eb9a5e001608cdbd60875974\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\46506cb4eb9a5e001608cdbd60875974\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\766f859e24f07483fb17621417371d07\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\766f859e24f07483fb17621417371d07\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\eb8ecac76986fdfead246e73bad499a9\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\eb8ecac76986fdfead246e73bad499a9\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7e815529325b951a8df992505bf0ff9c\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7e815529325b951a8df992505bf0ff9c\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\223947ede29e9089f4da169c12728eaa\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\223947ede29e9089f4da169c12728eaa\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\6740b70815036fa277166197dfea8133\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\6740b70815036fa277166197dfea8133\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e8c53563376b53a44b754435f832d7db\transformed\activity-ktx-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e8c53563376b53a44b754435f832d7db\transformed\activity-ktx-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\05e5fc800fb338b92b3d0dc8322dbd5c\transformed\activity-compose-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\05e5fc800fb338b92b3d0dc8322dbd5c\transformed\activity-compose-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e838d70ca176f0ad864bb78c613139b3\transformed\room-ktx-2.8.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e838d70ca176f0ad864bb78c613139b3\transformed\room-ktx-2.8.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a9524f7e53276de23312bb1be799fff0\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\a9524f7e53276de23312bb1be799fff0\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\f57a62e7b3f289772eea2f69f8791d21\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\f57a62e7b3f289772eea2f69f8791d21\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e45be35f3022febb48844d48ac3e47d2\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\e45be35f3022febb48844d48ac3e47d2\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [com.github.PhilJay:MPAndroidChart:v3.1.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ba4697dad347489d17f3cf5773309bbe\transformed\MPAndroidChart-v3.1.0\AndroidManifest.xml:16:5-18:41
+MERGED from [com.github.PhilJay:MPAndroidChart:v3.1.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\ba4697dad347489d17f3cf5773309bbe\transformed\MPAndroidChart-v3.1.0\AndroidManifest.xml:16:5-18:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\114b44d42ef9b9300466ba816c8ebd26\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\114b44d42ef9b9300466ba816c8ebd26\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0a0bbc7a0123a5a8626f8481aaf72c87\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\0a0bbc7a0123a5a8626f8481aaf72c87\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\88660fa39131bca73df56191e8435bcf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\88660fa39131bca73df56191e8435bcf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\18b58394e67efaa829c48c3f7379f911\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\18b58394e67efaa829c48c3f7379f911\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9f22634970efe1416f7fd39545f48760\transformed\sqlite-framework\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9f22634970efe1416f7fd39545f48760\transformed\sqlite-framework\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\b9dd4fe7fde6842bc907701cf1209c6a\transformed\sqlite\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\b9dd4fe7fde6842bc907701cf1209c6a\transformed\sqlite\AndroidManifest.xml:20:5-44
+	android:targetSdkVersion
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\jmkna\Documents\skytemp\sky-temperature-logger\android\ScreenMonitor\app\src\main\AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\12f9ea622a4af6eb6f1902f8927ba2a0\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\9902749e62ade4b61b7279693ade0b1e\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+permission#com.skytemp.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+uses-permission#com.skytemp.screen.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\fc78f9875aa3d66f1fe11821666626c9\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\7309fbe6e3c27c224e157d0e4d6abeb4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\2bc5182fa1fd70cdcbbc87cb1cab8fb6\transformed\room-runtime\AndroidManifest.xml:25:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\jmkna\AppData\Local\Temp\cursor-sandbox-cache\17cbe56953af202bdabf99e35fbb75a2\gradle\caches\9.6.0\transforms\31b6d22a289b2b27dc639d41d5253b21\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92

@@ -1,0 +1,73 @@
+== 1. Record
+temperature samples: 314
+first: 2026-11-28T12:50:18+00:00  last: 2026-11-28T18:03:18+00:00  (local = UTC-5 h)
+sample gaps (s): min 60, max 60
+event rows without temperatures: [('2026-11-28T18:03:44Z', '305')]
+distinct flag values on temperature rows: [1]
+
+== 2. Overall variability of the sky reading
+sky min -20.05  max 8.05  mean -3.46  sd 5.97 degC
+minute-to-minute change: median 1.30, mean 2.86, max 26.24 degC
+largest change: 17:39 -> 17:40 UTC, -18.19 -> 8.05 degC
+changes >= 1.5 degC: 143 of 313 (46 %)
+changes >= 3 degC: 82 of 313 (26 %)
+changes >= 5 degC: 45 of 313 (14 %)
+changes >= 10 degC: 21 of 313 (7 %)
+keep every 5th sample, interpolate the rest: mean error 2.83, 90th percentile 7.75, worst 24.32 degC
+mean of every 5th sample -3.50 vs all samples -3.46 degC
+
+== 3. Logger ambient vs airport air temperature (KOSU)
+12:50 UTC  logger ambient  0.49  KOSU  1.00 at 12:50  difference -0.51 degC
+14:08 UTC  logger ambient  3.31  KOSU  2.20 at 14:21  difference +1.11 degC
+15:27 UTC  logger ambient  3.75  KOSU  3.00 at 15:25  difference +0.75 degC
+16:45 UTC  logger ambient 10.19  KOSU  5.00 at 16:45  difference +5.19 degC
+18:03 UTC  logger ambient 17.69  KOSU  7.00 at 18:05  difference +10.69 degC
+largest one-minute rise of logger ambient: 2.70 degC
+
+== 4. Beam footprint (5 deg full angle)
+cloud base    800 ft (  244 m): footprint    21 m
+cloud base   1500 ft (  457 m): footprint    40 m
+cloud base   6562 ft ( 2000 m): footprint   175 m
+cloud base  11000 ft ( 3353 m): footprint   293 m
+
+== 5. Distribution of sky readings
+ below -15 degC:    6 %
+ -10 to -4 degC:   24 %
+  -1 to +5 degC:   45 %
+
+== 6. Per-regime statistics (lags in minutes)
+
+-- A: Broken low cloud and mist, 12:50-14:44 UTC (07:50-09:44 local), n=115
+   mean -5.30  sd 3.92 degC
+   sqrt structure function (degC): 1:3.0 2:2.9 3:3.4 5:3.8 8:4.2 12:5.1 20:5.6 30:5.0 45:4.9
+   ceiling sqrt(2 var) = 5.5 degC
+   share of variance changing within 1 min, D(1)/(2 var) = 0.29
+   log-log slope of D over 1-8 min: 0.36
+   autocorrelation: 1:0.68 2:0.64 3:0.53 5:0.43 8:0.29 10:0.15 15:-0.15
+   fit acf = a exp(-lag/tau) over 1-8 min: a = 0.79, tau = 8.1 min, fast share 1 - a = 0.21
+   clear runs: 7, median 1 min, longest 2 min, one-sample runs 5
+   cloud runs: 9, median 1 min, longest 11 min, one-sample runs 5
+
+-- B: Solid low deck, 14:45-15:49 UTC (09:45-10:49 local), n=65
+   mean 0.19  sd 0.55 degC
+   sqrt structure function (degC): 1:0.8 2:0.7 3:0.7 5:0.7 8:0.7 12:0.7 20:0.7 30:0.8
+   ceiling sqrt(2 var) = 0.8 degC
+   share of variance changing within 1 min, D(1)/(2 var) = 1.19
+   log-log slope of D over 1-8 min: -0.15
+   autocorrelation: 1:-0.24 2:0.17 3:0.08 5:0.00 8:0.11 10:-0.01 15:-0.02
+   cloud runs: 1, median 65 min, longest 65 min, one-sample runs 0
+
+-- C: Several layers, 15:50-18:03 UTC (10:50-13:03 local), n=134
+   mean -3.64  sd 7.79 degC
+   sqrt structure function (degC): 1:7.3 2:8.2 3:8.4 5:9.4 8:9.1 12:9.3 20:11.1 30:11.3 45:11.8 60:12.3
+   ceiling sqrt(2 var) = 11.0 degC
+   share of variance changing within 1 min, D(1)/(2 var) = 0.44
+   log-log slope of D over 1-8 min: 0.22
+   autocorrelation: 1:0.55 2:0.42 3:0.39 5:0.22 8:0.25 10:0.19 15:0.09
+   fit acf = a exp(-lag/tau) over 1-8 min: a = 0.71, tau = 4.0 min, fast share 1 - a = 0.29
+   clear runs: 9, median 2 min, longest 7 min, one-sample runs 4
+   cloud runs: 15, median 3 min, longest 26 min, one-sample runs 6
+
+== 7. Welch spectrum of the sky reading (64-minute windows, 50 % overlap)
+Several layers: 3 windows, slope of power vs frequency over 4-32 min periods = -0.83
+Whole morning: 8 windows, slope of power vs frequency over 4-32 min periods = -1.26

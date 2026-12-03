@@ -1,0 +1,205 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-11-25T02:30:00Z",
+  "name": "Sky temperature phase 1",
+  "boards": [
+    {
+      "id": "xiao-nrf52840-sense",
+      "name": "XIAO nRF52840 Sense",
+      "boardKind": "xiao-nrf52840-sense",
+      "x": 80,
+      "y": 120,
+      "activeFileGroupId": "group-xiao-nrf52840-sense",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "fileGroups": {
+    "group-xiao-nrf52840-sense": [
+      {
+        "name": "sketch.ino",
+        "content": "#include \"mlx90614.h\"\n\n#include <Arduino.h>\n\nstatic Mlx90614 g_mlx;\nstatic uint32_t g_next_ms = 0;\n\nstatic void print_centi(int16_t centi) {\n  int value = centi;\n  if (value < 0) {\n    Serial.print(\"-\");\n    value = -value;\n  }\n  Serial.print(value / 100);\n  Serial.print(\".\");\n  const int frac = value % 100;\n  if (frac < 10) Serial.print(\"0\");\n  Serial.print(frac);\n}\n\nstatic void print_banner() {\n  Serial.println(\"sky-temperature-logger phase 1\");\n  Serial.println(\"USB sensor test. Do not connect the battery.\");\n  Serial.println(\"Wiring: VIN->3V3  GND->GND  SDA->D4  SCL->D5\");\n  Serial.println(\"I2C 100 kHz, address 0x5A. Expect MLX90614ESF-DCI.\");\n  Serial.println(\"Confirm the can marking and that SDA/SCL idle near 3.3 V, not 5 V.\");\n}\n\nstatic void sample() {\n  TempRead object;\n  TempRead ambient;\n  const MlxStatus status = g_mlx.read_temperatures(&object, &ambient);\n  if (status != kMlxOk) {\n    Serial.print(\"sensor error \");\n    Serial.print(mlx_status_text(status));\n    Serial.println(\". Check 3V3, GND, SDA, SCL, and pull-ups.\");\n    digitalWrite(LED_RED, LOW);\n    delay(30);\n    digitalWrite(LED_RED, HIGH);\n    return;\n  }\n  Serial.print(\"object_C=\");\n  if (!object.stored) Serial.print(\"unrepresentable\");\n  else {\n    print_centi(object.centi_c);\n    if (object.outside_spec) Serial.print(\" outside-spec\");\n  }\n  Serial.print(\" ambient_C=\");\n  if (!ambient.stored) Serial.print(\"unrepresentable\");\n  else {\n    print_centi(ambient.centi_c);\n    if (ambient.outside_spec) Serial.print(\" outside-spec\");\n  }\n  Serial.print(\" raw_obj=0x\");\n  Serial.print(g_mlx.last_raw_object(), HEX);\n  Serial.print(\" raw_amb=0x\");\n  Serial.println(g_mlx.last_raw_ambient(), HEX);\n  digitalWrite(LED_BLUE, LOW);\n  delay(20);\n  digitalWrite(LED_BLUE, HIGH);\n}\n\nvoid setup() {\n  pinMode(LED_RED, OUTPUT);\n  pinMode(LED_GREEN, OUTPUT);\n  pinMode(LED_BLUE, OUTPUT);\n  digitalWrite(LED_RED, HIGH);\n  digitalWrite(LED_GREEN, HIGH);\n  digitalWrite(LED_BLUE, HIGH);\n\n  Serial.begin(115200);\n  const uint32_t wait_until = millis() + 3000;\n  while (!Serial && (int32_t)(millis() - wait_until) < 0) delay(10);\n  print_banner();\n  delay(1000);\n  if (!g_mlx.begin()) {\n    Serial.print(\"MLX90614 not detected: \");\n    Serial.println(mlx_status_text(g_mlx.last_status()));\n  }\n  sample();\n  g_next_ms = millis() + 5000;\n}\n\nvoid loop() {\n  if ((int32_t)(millis() - g_next_ms) < 0) return;\n  g_next_ms += 5000;\n  sample();\n}\n"
+      },
+      {
+        "name": "mlx90614.h",
+        "content": "#pragma once\n\n#include \"sky_types.h\"\n\n#include <stdint.h>\n\nenum MlxStatus { kMlxOk = 0, kMlxNoDevice, kMlxPecFail, kMlxShortRead };\n\nclass Mlx90614 {\n public:\n  Mlx90614();\n  bool begin(uint8_t address = kMlxAddress);\n  MlxStatus read_temperatures(TempRead* object, TempRead* ambient);\n  bool sleep();\n  void wake();\n  bool sleeping() const { return sleeping_; }\n  MlxStatus last_status() const { return last_; }\n  uint16_t last_raw_object() const { return last_raw_object_; }\n  uint16_t last_raw_ambient() const { return last_raw_ambient_; }\n\n private:\n  MlxStatus read_word(uint8_t command, uint16_t* raw);\n  uint8_t addr_;\n  bool sleeping_;\n  MlxStatus last_;\n  uint16_t last_raw_object_;\n  uint16_t last_raw_ambient_;\n};\n\nconst char* mlx_status_text(MlxStatus status);\n"
+      },
+      {
+        "name": "mlx90614.cpp",
+        "content": "#include \"mlx90614.h\"\n\n#include \"codec.h\"\n\n#include <Arduino.h>\n#include <Wire.h>\n\n#ifndef SKY_SLEEP_SCL_LOW\n#define SKY_SLEEP_SCL_LOW 0\n#endif\n\nstatic const uint8_t kMaxTries = 2;\n\nMlx90614::Mlx90614() : addr_(kMlxAddress), sleeping_(false), last_(kMlxOk) {}\n\nbool Mlx90614::begin(uint8_t address) {\n  addr_ = address;\n  sleeping_ = false;\n  Wire.begin();\n  Wire.setClock(100000);\n  uint16_t raw = 0;\n  last_ = read_word(kMlxRamAmbient, &raw);\n  return last_ == kMlxOk;\n}\n\nMlxStatus Mlx90614::read_word(uint8_t command, uint16_t* raw) {\n  const uint8_t sa_w = static_cast<uint8_t>(addr_ << 1);\n  const uint8_t sa_r = static_cast<uint8_t>(sa_w | 0x01);\n  for (uint8_t attempt = 0; attempt < kMaxTries; ++attempt) {\n    Wire.beginTransmission(addr_);\n    Wire.write(command);\n    const uint8_t nack = Wire.endTransmission(false);\n    if (nack != 0) {\n      last_ = kMlxNoDevice;\n      delay(2);\n      continue;\n    }\n    const int got = Wire.requestFrom(addr_, static_cast<uint8_t>(3));\n    if (got != 3) {\n      last_ = kMlxShortRead;\n      delay(2);\n      continue;\n    }\n    const uint8_t lo = static_cast<uint8_t>(Wire.read());\n    const uint8_t hi = static_cast<uint8_t>(Wire.read());\n    const uint8_t pec = static_cast<uint8_t>(Wire.read());\n    const uint8_t bytes[5] = {sa_w, command, sa_r, lo, hi};\n    if (crc8_smbus(bytes, 5) != pec) {\n      last_ = kMlxPecFail;\n      delay(2);\n      continue;\n    }\n    *raw = static_cast<uint16_t>(lo | (static_cast<uint16_t>(hi) << 8));\n    last_ = kMlxOk;\n    return kMlxOk;\n  }\n  return last_;\n}\n\nMlxStatus Mlx90614::read_temperatures(TempRead* object, TempRead* ambient) {\n  if (sleeping_) wake();\n  uint16_t raw_obj = 0;\n  uint16_t raw_amb = 0;\n  const MlxStatus obj = read_word(kMlxRamObject, &raw_obj);\n  if (obj != kMlxOk) return obj;\n  const MlxStatus amb = read_word(kMlxRamAmbient, &raw_amb);\n  if (amb != kMlxOk) return amb;\n  *object = interpret_mlx_raw(raw_obj, kTempObject);\n  *ambient = interpret_mlx_raw(raw_amb, kTempAmbient);\n  last_raw_object_ = raw_obj;\n  last_raw_ambient_ = raw_amb;\n  return kMlxOk;\n}\n\nbool Mlx90614::sleep() {\n  if (sleeping_) return true;\n  const uint8_t sa_w = static_cast<uint8_t>(addr_ << 1);\n  const uint8_t bytes[2] = {sa_w, kMlxSleepCommand};\n  const uint8_t pec = crc8_smbus(bytes, 2);\n  Wire.beginTransmission(addr_);\n  Wire.write(kMlxSleepCommand);\n  Wire.write(pec);\n  if (Wire.endTransmission() != 0) {\n    last_ = kMlxNoDevice;\n    return false;\n  }\n  Wire.end();\n#if SKY_SLEEP_SCL_LOW\n  pinMode(PIN_WIRE_SCL, OUTPUT);\n  digitalWrite(PIN_WIRE_SCL, LOW);\n  pinMode(PIN_WIRE_SDA, INPUT);\n#else\n  pinMode(PIN_WIRE_SDA, INPUT);\n  pinMode(PIN_WIRE_SCL, INPUT);\n#endif\n  sleeping_ = true;\n  last_ = kMlxOk;\n  return true;\n}\n\nvoid Mlx90614::wake() {\n  if (!sleeping_) return;\n  pinMode(PIN_WIRE_SCL, OUTPUT);\n  pinMode(PIN_WIRE_SDA, OUTPUT);\n  digitalWrite(PIN_WIRE_SCL, HIGH);\n  digitalWrite(PIN_WIRE_SDA, LOW);\n  delay(35);\n  digitalWrite(PIN_WIRE_SDA, HIGH);\n  Wire.begin();\n  Wire.setClock(100000);\n  sleeping_ = false;\n}\n\nconst char* mlx_status_text(MlxStatus status) {\n  switch (status) {\n    case kMlxOk:\n      return \"ok\";\n    case kMlxNoDevice:\n      return \"no-ack\";\n    case kMlxPecFail:\n      return \"pec\";\n    case kMlxShortRead:\n      return \"short-read\";\n  }\n  return \"unknown\";\n}\n"
+      },
+      {
+        "name": "codec.h",
+        "content": "#pragma once\n\n#include \"sky_types.h\"\n\nuint8_t crc8_smbus(const uint8_t* data, size_t len);\nuint16_t crc16_ccitt(const uint8_t* data, size_t len);\n\nvoid store_u16(uint8_t* p, uint16_t v);\nvoid store_u32(uint8_t* p, uint32_t v);\nuint16_t load_u16(const uint8_t* p);\nuint32_t load_u32(const uint8_t* p);\n\nTempRead interpret_mlx_raw(uint16_t raw, TempKind kind);\n\nvoid pack_record(const SkyRecord& rec, uint8_t out[16]);\nbool unpack_record(const uint8_t in[16], SkyRecord* rec);\n\nvoid pack_record_slot(const SkyRecord& rec, uint8_t out[32]);\nbool unpack_record_slot(const uint8_t in[32], SkyRecord* rec);\nbool slot_bytes_empty(const uint8_t in[32]);\n\nvoid pack_sector_header(uint32_t generation, uint32_t first_seq, uint8_t out[32]);\nbool unpack_sector_header(const uint8_t in[32], uint32_t* generation, uint32_t* first_seq,\n                          uint32_t* last_seq);\n\nvoid pack_status(const StatusPacket& s, uint8_t out[kStatusBytes]);\nbool unpack_status(const uint8_t in[kStatusBytes], StatusPacket* s);\n\nvoid pack_config(const LoggerConfig& cfg, uint8_t out[kConfigBytes]);\nbool unpack_config(const uint8_t in[kConfigBytes], LoggerConfig* cfg);\n\nvoid pack_request(const DataRequest& r, uint8_t out[kRequestBytes]);\nbool unpack_request(const uint8_t in[kRequestBytes], DataRequest* r);\n\nvoid pack_clock(const ClockCommand& c, uint8_t out[kClockBytes]);\nbool unpack_clock(const uint8_t in[kClockBytes], ClockCommand* c);\n\n/* Advertising interval in 0.625 ms BLE units. */\nuint16_t adv_interval_units(uint16_t interval_ms);\n"
+      },
+      {
+        "name": "codec.cpp",
+        "content": "#include \"codec.h\"\n\n#include <string.h>\n\nuint8_t crc8_smbus(const uint8_t* data, size_t len) {\n  uint8_t crc = 0;\n  for (size_t i = 0; i < len; ++i) {\n    crc = static_cast<uint8_t>(crc ^ data[i]);\n    for (int bit = 0; bit < 8; ++bit) {\n      if (crc & 0x80) {\n        crc = static_cast<uint8_t>((crc << 1) ^ 0x07);\n      } else {\n        crc = static_cast<uint8_t>(crc << 1);\n      }\n    }\n  }\n  return crc;\n}\n\nuint16_t crc16_ccitt(const uint8_t* data, size_t len) {\n  uint16_t crc = 0xFFFF;\n  for (size_t i = 0; i < len; ++i) {\n    crc = static_cast<uint16_t>(crc ^ (static_cast<uint16_t>(data[i]) << 8));\n    for (int bit = 0; bit < 8; ++bit) {\n      if (crc & 0x8000) {\n        crc = static_cast<uint16_t>((crc << 1) ^ 0x1021);\n      } else {\n        crc = static_cast<uint16_t>(crc << 1);\n      }\n    }\n  }\n  return crc;\n}\n\nvoid store_u16(uint8_t* p, uint16_t v) {\n  p[0] = static_cast<uint8_t>(v);\n  p[1] = static_cast<uint8_t>(v >> 8);\n}\n\nvoid store_u32(uint8_t* p, uint32_t v) {\n  p[0] = static_cast<uint8_t>(v);\n  p[1] = static_cast<uint8_t>(v >> 8);\n  p[2] = static_cast<uint8_t>(v >> 16);\n  p[3] = static_cast<uint8_t>(v >> 24);\n}\n\nuint16_t load_u16(const uint8_t* p) {\n  return static_cast<uint16_t>(p[0] | (static_cast<uint16_t>(p[1]) << 8));\n}\n\nuint32_t load_u32(const uint8_t* p) {\n  return static_cast<uint32_t>(p[0]) | (static_cast<uint32_t>(p[1]) << 8) |\n         (static_cast<uint32_t>(p[2]) << 16) | (static_cast<uint32_t>(p[3]) << 24);\n}\n\nvoid config_defaults(LoggerConfig* cfg) {\n  memset(cfg, 0, sizeof(*cfg));\n  cfg->sampling_interval_s = kDefaultIntervalS;\n  cfg->adv_duration_s = kDefaultAdvDurationS;\n  cfg->adv_interval_ms = kDefaultAdvIntervalMs;\n  cfg->settling_ms = kDefaultSettlingMs;\n  memcpy(cfg->name, \"SkyLogger\", 10);\n}\n\nstatic uint32_t clamp_u32(uint32_t v, uint32_t lo, uint32_t hi) {\n  if (v < lo) return lo;\n  if (v > hi) return hi;\n  return v;\n}\n\nstatic uint16_t clamp_u16(uint16_t v, uint16_t lo, uint16_t hi) {\n  if (v < lo) return lo;\n  if (v > hi) return hi;\n  return v;\n}\n\nvoid config_clamp(LoggerConfig* cfg) {\n  cfg->sampling_interval_s = clamp_u32(cfg->sampling_interval_s, kIntervalMinS, kIntervalMaxS);\n  cfg->adv_duration_s = clamp_u16(cfg->adv_duration_s, kAdvDurationMinS, kAdvDurationMaxS);\n  cfg->adv_interval_ms = clamp_u16(cfg->adv_interval_ms, kAdvIntervalMinMs, kAdvIntervalMaxMs);\n  cfg->settling_ms = clamp_u16(cfg->settling_ms, kSettlingMinMs, kSettlingMaxMs);\n  char cleaned[16];\n  memset(cleaned, 0, sizeof(cleaned));\n  size_t n = 0;\n  for (size_t i = 0; i < 15 && cfg->name[i] != '\\0'; ++i) {\n    unsigned char c = static_cast<unsigned char>(cfg->name[i]);\n    if (c < 0x20 || c > 0x7E) c = '_';\n    cleaned[n++] = static_cast<char>(c);\n  }\n  if (n == 0) {\n    memcpy(cleaned, \"SkyLogger\", 10);\n  }\n  memcpy(cfg->name, cleaned, sizeof(cfg->name));\n}\n\nLogGeometry production_geometry() {\n  LogGeometry g;\n  g.sector_size = 4096;\n  g.log_base = 8192;\n  g.log_bytes = 0x180000;\n  return g;\n}\n\nTempRead interpret_mlx_raw(uint16_t raw, TempKind kind) {\n  TempRead out;\n  out.centi_c = 0;\n  out.stored = false;\n  out.outside_spec = true;\n  const int32_t centi = static_cast<int32_t>(raw) * 2 - 27315;\n  if (centi < -32768 || centi > 32767) return out;\n  out.centi_c = static_cast<int16_t>(centi);\n  out.stored = true;\n  if (kind == kTempObject) {\n    out.outside_spec = centi < -7001 || centi > 38000;\n  } else {\n    out.outside_spec = centi < -4000 || centi > 8500;\n  }\n  return out;\n}\n\nvoid pack_record(const SkyRecord& rec, uint8_t out[16]) {\n  store_u32(out + 0, rec.sequence);\n  store_u32(out + 4, rec.timestamp);\n  store_u16(out + 8, static_cast<uint16_t>(rec.sky_temp_centiC));\n  store_u16(out + 10, static_cast<uint16_t>(rec.ambient_temp_centiC));\n  store_u16(out + 12, rec.battery_mV);\n  store_u16(out + 14, rec.flags);\n}\n\nbool unpack_record(const uint8_t in[16], SkyRecord* rec) {\n  rec->sequence = load_u32(in + 0);\n  rec->timestamp = load_u32(in + 4);\n  rec->sky_temp_centiC = static_cast<int16_t>(load_u16(in + 8));\n  rec->ambient_temp_centiC = static_cast<int16_t>(load_u16(in + 10));\n  rec->battery_mV = load_u16(in + 12);\n  rec->flags = load_u16(in + 14);\n  return true;\n}\n\nvoid pack_record_slot(const SkyRecord& rec, uint8_t out[32]) {\n  memset(out, 0xFF, 32);\n  store_u32(out + 0, kRecordMagic);\n  pack_record(rec, out + 4);\n  store_u16(out + 20, crc16_ccitt(out + 4, 16));\n  store_u16(out + 22, kCommit);\n}\n\nbool unpack_record_slot(const uint8_t in[32], SkyRecord* rec) {\n  if (load_u32(in) != kRecordMagic) return false;\n  if (load_u16(in + 22) != kCommit) return false;\n  if (crc16_ccitt(in + 4, 16) != load_u16(in + 20)) return false;\n  return unpack_record(in + 4, rec);\n}\n\nbool slot_bytes_empty(const uint8_t in[32]) {\n  for (int i = 0; i < 32; ++i) {\n    if (in[i] != 0xFF) return false;\n  }\n  return true;\n}\n\nvoid pack_sector_header(uint32_t generation, uint32_t first_seq, uint8_t out[32]) {\n  memset(out, 0xFF, 32);\n  store_u32(out + 0, kHeaderMagic);\n  store_u32(out + 4, generation);\n  store_u32(out + 8, first_seq);\n  store_u16(out + 16, crc16_ccitt(out, 12));\n  store_u16(out + 18, kCommit);\n}\n\nbool unpack_sector_header(const uint8_t in[32], uint32_t* generation, uint32_t* first_seq,\n                          uint32_t* last_seq) {\n  if (load_u32(in) != kHeaderMagic) return false;\n  if (load_u16(in + 18) != kCommit) return false;\n  if (crc16_ccitt(in, 12) != load_u16(in + 16)) return false;\n  *generation = load_u32(in + 4);\n  *first_seq = load_u32(in + 8);\n  *last_seq = load_u32(in + 12);\n  return true;\n}\n\nvoid pack_status(const StatusPacket& s, uint8_t out[kStatusBytes]) {\n  memset(out, 0, kStatusBytes);\n  out[0] = s.protocol_version;\n  out[1] = s.state_flags;\n  store_u16(out + 2, static_cast<uint16_t>(s.sky_centi_c));\n  store_u16(out + 4, static_cast<uint16_t>(s.ambient_centi_c));\n  store_u16(out + 6, s.battery_mV);\n  store_u16(out + 8, s.firmware_version);\n  store_u32(out + 10, s.record_count);\n  store_u32(out + 14, s.oldest_sequence);\n  store_u32(out + 18, s.newest_sequence);\n  store_u32(out + 22, s.unix_time);\n  store_u16(out + 26, s.seconds_to_next_sample);\n  store_u16(out + 28, s.adv_seconds_remaining);\n  store_u32(out + 30, s.error_bits);\n  store_u16(out + 34, s.sampling_interval_s);\n  store_u16(out + 36, s.reserved);\n  store_u32(out + 38, s.device_id_lo);\n  store_u32(out + 42, s.device_id_hi);\n  store_u16(out + 46, s.pad);\n}\n\nbool unpack_status(const uint8_t in[kStatusBytes], StatusPacket* s) {\n  memset(s, 0, sizeof(*s));\n  s->protocol_version = in[0];\n  s->state_flags = in[1];\n  s->sky_centi_c = static_cast<int16_t>(load_u16(in + 2));\n  s->ambient_centi_c = static_cast<int16_t>(load_u16(in + 4));\n  s->battery_mV = load_u16(in + 6);\n  s->firmware_version = load_u16(in + 8);\n  s->record_count = load_u32(in + 10);\n  s->oldest_sequence = load_u32(in + 14);\n  s->newest_sequence = load_u32(in + 18);\n  s->unix_time = load_u32(in + 22);\n  s->seconds_to_next_sample = load_u16(in + 26);\n  s->adv_seconds_remaining = load_u16(in + 28);\n  s->error_bits = load_u32(in + 30);\n  s->sampling_interval_s = load_u16(in + 34);\n  s->reserved = load_u16(in + 36);\n  s->device_id_lo = load_u32(in + 38);\n  s->device_id_hi = load_u32(in + 42);\n  s->pad = load_u16(in + 46);\n  return s->protocol_version == kProtocolVersion;\n}\n\nvoid pack_config(const LoggerConfig& cfg, uint8_t out[kConfigBytes]) {\n  memset(out, 0, kConfigBytes);\n  store_u16(out + 0, static_cast<uint16_t>(cfg.sampling_interval_s));\n  store_u16(out + 2, cfg.adv_duration_s);\n  store_u16(out + 4, cfg.adv_interval_ms);\n  store_u16(out + 6, cfg.settling_ms);\n  memcpy(out + 8, cfg.name, 16);\n}\n\nbool unpack_config(const uint8_t in[kConfigBytes], LoggerConfig* cfg) {\n  config_defaults(cfg);\n  cfg->sampling_interval_s = load_u16(in + 0);\n  cfg->adv_duration_s = load_u16(in + 2);\n  cfg->adv_interval_ms = load_u16(in + 4);\n  cfg->settling_ms = load_u16(in + 6);\n  memcpy(cfg->name, in + 8, 16);\n  cfg->name[15] = '\\0';\n  config_clamp(cfg);\n  return true;\n}\n\nvoid pack_request(const DataRequest& r, uint8_t out[kRequestBytes]) {\n  out[0] = r.opcode;\n  out[1] = 0;\n  store_u16(out + 2, r.max_records);\n  store_u32(out + 4, r.sequence);\n}\n\nbool unpack_request(const uint8_t in[kRequestBytes], DataRequest* r) {\n  r->opcode = in[0];\n  r->max_records = load_u16(in + 2);\n  r->sequence = load_u32(in + 4);\n  return r->opcode == kOpStart || r->opcode == kOpAck || r->opcode == kOpAbort;\n}\n\nvoid pack_clock(const ClockCommand& c, uint8_t out[kClockBytes]) {\n  store_u32(out + 0, c.unix_utc);\n  store_u16(out + 4, c.metadata_version);\n  store_u16(out + 6, c.reserved);\n}\n\nbool unpack_clock(const uint8_t in[kClockBytes], ClockCommand* c) {\n  c->unix_utc = load_u32(in + 0);\n  c->metadata_version = load_u16(in + 4);\n  c->reserved = load_u16(in + 6);\n  return c->unix_utc >= 1700000000u;\n}\n\nuint16_t adv_interval_units(uint16_t interval_ms) {\n  uint32_t units = (static_cast<uint32_t>(interval_ms) * 8u) / 5u;\n  if (units < 160u) units = 160u;\n  if (units > 1600u) units = 1600u;\n  return static_cast<uint16_t>(units);\n}\n"
+      },
+      {
+        "name": "sky_types.h",
+        "content": "#pragma once\n\n#include <stdint.h>\n#include <stddef.h>\n\n/* Logical observation. Sixteen bytes, little-endian on the wire and in flash\n * payloads. Temperatures are hundredths of a degree Celsius.\n * A value of 0 with kFlagSkyInvalid / kFlagAmbientInvalid means the sample\n * was not representable in int16, not that the temperature was 0.00 C.\n */\nstruct SkyRecord {\n  uint32_t sequence;\n  uint32_t timestamp;\n  int16_t sky_temp_centiC;\n  int16_t ambient_temp_centiC;\n  uint16_t battery_mV;\n  uint16_t flags;\n};\n\nstatic_assert(sizeof(SkyRecord) == 16, \"SkyRecord must be 16 bytes\");\n\nenum RecordFlags : uint16_t {\n  kFlagTimeValid = 1u << 0,\n  kFlagSensorError = 1u << 1,\n  kFlagBatteryWarning = 1u << 2,\n  kFlagBatteryCritical = 1u << 3,\n  kFlagSkyInvalid = 1u << 4,\n  kFlagAmbientInvalid = 1u << 5,\n  kFlagNoBattery = 1u << 6,\n  kFlagReboot = 1u << 7,\n  kFlagClockSync = 1u << 8\n};\n\nenum StatusFlags : uint8_t {\n  kStatusAdvertising = 1u << 0,\n  kStatusConnected = 1u << 1,\n  kStatusClockValid = 1u << 2,\n  kStatusSensorFault = 1u << 3,\n  kStatusLowBattery = 1u << 4,\n  kStatusCriticalBattery = 1u << 5,\n  kStatusStorageFault = 1u << 6,\n  kStatusNoBattery = 1u << 7\n};\n\nenum ErrorBits : uint32_t {\n  kErrSensorComm = 1u << 0,\n  kErrSensorRange = 1u << 1,\n  kErrFlash = 1u << 2,\n  kErrClockUnset = 1u << 3,\n  kErrLowBattery = 1u << 4,\n  kErrCriticalBattery = 1u << 5,\n  kErrPec = 1u << 6\n};\n\nstruct LoggerConfig {\n  uint32_t sampling_interval_s;\n  uint16_t adv_duration_s;\n  uint16_t adv_interval_ms;\n  uint16_t settling_ms;\n  char name[16];\n};\n\nstruct LogGeometry {\n  uint32_t sector_size;\n  uint32_t log_base;\n  uint32_t log_bytes;\n};\n\nstruct ReadBatch {\n  uint16_t count;\n  bool gap;\n  uint32_t gap_first;\n  uint32_t gap_last;\n  uint32_t next_sequence;\n  bool done;\n};\n\nenum TempKind { kTempObject = 0, kTempAmbient = 1 };\n\nstruct TempRead {\n  int16_t centi_c;\n  bool stored;\n  bool outside_spec;\n};\n\nstruct StatusPacket {\n  uint8_t protocol_version;\n  uint8_t state_flags;\n  int16_t sky_centi_c;\n  int16_t ambient_centi_c;\n  uint16_t battery_mV;\n  uint16_t firmware_version;\n  uint32_t record_count;\n  uint32_t oldest_sequence;\n  uint32_t newest_sequence;\n  uint32_t unix_time;\n  uint16_t seconds_to_next_sample;\n  uint16_t adv_seconds_remaining;\n  uint32_t error_bits;\n  uint16_t sampling_interval_s;\n  uint16_t reserved;\n  uint32_t device_id_lo;\n  uint32_t device_id_hi;\n  uint16_t pad;\n};\n\nstruct DataRequest {\n  uint8_t opcode;\n  uint16_t max_records;\n  uint32_t sequence;\n};\n\nstruct ClockCommand {\n  uint32_t unix_utc;\n  uint16_t metadata_version;\n  uint16_t reserved;\n};\n\nconstexpr uint32_t kSlotSize = 32;\nconstexpr uint32_t kMetaSize = 64;\nconstexpr uint32_t kRecordMagic = 0x534C4F47u;\nconstexpr uint32_t kHeaderMagic = 0x53484452u;\nconstexpr uint32_t kMetaMagic = 0x4D455441u;\nconstexpr uint16_t kCommit = 0xC0DEu;\nconstexpr uint32_t kOpenSequence = 0xFFFFFFFFu;\nconstexpr uint32_t kMaxSectors = 512;\nconstexpr size_t kStatusBytes = 48;\nconstexpr size_t kConfigBytes = 32;\nconstexpr size_t kRequestBytes = 8;\nconstexpr size_t kClockBytes = 8;\n\nconstexpr uint16_t kFirmwareVersion = 1;\nconstexpr uint8_t kProtocolVersion = 1;\nconstexpr uint8_t kMlxAddress = 0x5A;\nconstexpr uint8_t kMlxRamAmbient = 0x06;\nconstexpr uint8_t kMlxRamObject = 0x07;\nconstexpr uint8_t kMlxSleepCommand = 0xFF;\n\nconstexpr uint8_t kOpStart = 1;\nconstexpr uint8_t kOpAck = 2;\nconstexpr uint8_t kOpAbort = 3;\nconstexpr uint8_t kBatchData = 1;\nconstexpr uint8_t kBatchGap = 2;\nconstexpr uint8_t kBatchDone = 3;\n\nconstexpr uint32_t kDefaultIntervalS = 300;\nconstexpr uint16_t kDefaultAdvDurationS = 30;\nconstexpr uint16_t kDefaultAdvIntervalMs = 250;\nconstexpr uint16_t kDefaultSettlingMs = 1000;\nconstexpr uint32_t kIntervalMinS = 30;\nconstexpr uint32_t kIntervalMaxS = 3600;\nconstexpr uint16_t kAdvDurationMinS = 5;\nconstexpr uint16_t kAdvDurationMaxS = 120;\nconstexpr uint16_t kAdvIntervalMinMs = 100;\nconstexpr uint16_t kAdvIntervalMaxMs = 1000;\nconstexpr uint16_t kSettlingMinMs = 250;\nconstexpr uint16_t kSettlingMaxMs = 5000;\n\n/* Chosen LiPo policy, not a datasheet limit. Below 2.5 V is treated as\n * \"no cell\" so a USB bench setup does not look like a dead battery.\n */\nconstexpr uint16_t kNoBatteryMv = 2500;\nconstexpr uint16_t kCriticalBatteryMv = 3000;\nconstexpr uint16_t kWarnBatteryMv = 3400;\nconstexpr uint32_t kCriticalIntervalS = 900;\n\nvoid config_defaults(LoggerConfig* cfg);\nvoid config_clamp(LoggerConfig* cfg);\n\nLogGeometry production_geometry();\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "mlx",
+      "metadataId": "dfr-mlx90614-dci",
+      "x": 560,
+      "y": 80,
+      "properties": {
+        "object": -15,
+        "ambient": 20
+      }
+    },
+    {
+      "id": "r-led",
+      "metadataId": "resistor",
+      "x": 520,
+      "y": 340,
+      "properties": {
+        "value": "2200"
+      }
+    },
+    {
+      "id": "led",
+      "metadataId": "led",
+      "x": 700,
+      "y": 320,
+      "properties": {
+        "color": "blue"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w-3v3",
+      "start": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "3V3",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mlx",
+        "pinName": "VCC",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#c0392b",
+      "signalType": "power-vcc"
+    },
+    {
+      "id": "w-gnd",
+      "start": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mlx",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#2c3e50",
+      "signalType": "power-gnd"
+    },
+    {
+      "id": "w-sda",
+      "start": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "D4",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mlx",
+        "pinName": "SDA",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#27ae60",
+      "signalType": "i2c"
+    },
+    {
+      "id": "w-scl",
+      "start": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "D5",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "mlx",
+        "pinName": "SCL",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#f1c40f",
+      "signalType": "i2c"
+    },
+    {
+      "id": "w-d0",
+      "start": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "D0",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "r-led",
+        "pinName": "1",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#3498db",
+      "signalType": "digital"
+    },
+    {
+      "id": "w-ra",
+      "start": {
+        "componentId": "r-led",
+        "pinName": "2",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "led",
+        "pinName": "A",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#3498db",
+      "signalType": "digital"
+    },
+    {
+      "id": "w-lc",
+      "start": {
+        "componentId": "led",
+        "pinName": "C",
+        "x": 0,
+        "y": 0
+      },
+      "end": {
+        "componentId": "xiao-nrf52840-sense",
+        "pinName": "GND",
+        "x": 0,
+        "y": 0
+      },
+      "waypoints": [],
+      "color": "#2c3e50",
+      "signalType": "power-gnd"
+    }
+  ],
+  "activeBoardId": "xiao-nrf52840-sense"
+}

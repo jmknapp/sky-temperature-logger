@@ -1,0 +1,67 @@
+Synthetic 5 s sky from the 28 Nov 2026 minute log, tracked by the adaptive sampler
+Draws per fast timescale: 16. Configured idle 300 s, step 1.50 C, floor 5 s, at most double.
+Fast correlation times tried: 8, 15, 30 s. Primary plots use 15 s.
+Regime A slow time 8.1 min, sub-minute share 0.21. Regime C slow time 4.0 min, share 0.29.
+Regime B is pinned to an 11-minute smooth: the raw 0.55 C scatter is treated as sensor noise.
+Variance used for the fast scale (C^2): A 3.23, B 0.000, C 17.59
+
+-- fast correlation 8 s
+pin error on broken-sky logs: rms 0.020 C, max 0.074 C
+mean truth variance 34.80 C^2
+adaptive samples in the morning, mean over draws: 1237 (minute log has 314, 5 min log has 63)
+  regime A gaps: mean count 193, mean 35 s, median 16 s, share at 5 s 0.13, share at 300 s 0.01
+  regime B gaps: mean count 14, mean 265 s, median 300 s, share at 5 s 0.00, share at 300 s 0.81
+  regime C gaps: mean count 1029, mean 8 s, median 5 s, share at 5 s 0.66, share at 300 s 0.00
+  |change| on gaps shorter than 300 s: median 2.26 C, 90th 6.11 C
+  |change| on 300 s gaps: median 0.15 C, 90th 3.11 C
+  linear reconstruction, mean over draws: RMSE ± draw-to-draw sd / 90th abs error / fraction of time off by more than 1.5 C
+    all: adaptive 2.04±0.11 / 3.30 / 0.30 | minute 3.44±0.12 / 5.88 / 0.46 | five 4.63±0.17 / 7.53 / 0.53
+    A: adaptive 2.06±0.14 / 3.48 / 0.40 | minute 2.05±0.09 / 3.42 / 0.44 | five 2.49±0.07 / 4.08 / 0.52
+    B: adaptive 0.21±0.13 / 0.08 / 0.01 | minute 0.07±0.00 / 0.03 / 0.00 | five 0.20±0.00 / 0.08 / 0.00
+    C: adaptive 2.46±0.21 / 3.90 / 0.35 | minute 4.92±0.19 / 8.20 / 0.70 | five 6.71±0.28 / 10.94 / 0.78
+  Welch spectrum on 85-minute pieces (C^2 in band, coherence with the truth). Slower than that is not in these bands.
+    10s-1min truth 4.47  adaptive 1.76 (coh 0.55)  minute 0.01 (coh 0.04)  five 0.00 (coh 0.03)
+    1-4min truth 3.18  adaptive 2.63 (coh 0.77)  minute 1.01 (coh 0.14)  five 0.01 (coh 0.07)
+    4-8min truth 1.82  adaptive 1.71 (coh 0.84)  minute 1.79 (coh 0.48)  five 0.08 (coh 0.23)
+    8-40min truth 4.72  adaptive 4.88 (coh 0.92)  minute 5.41 (coh 0.80)  five 3.87 (coh 0.43)
+
+-- fast correlation 15 s
+pin error on broken-sky logs: rms 0.020 C, max 0.090 C
+mean truth variance 35.94 C^2
+adaptive samples in the morning, mean over draws: 1106 (minute log has 314, 5 min log has 63)
+  regime A gaps: mean count 163, mean 42 s, median 20 s, share at 5 s 0.08, share at 300 s 0.02
+  regime B gaps: mean count 15, mean 254 s, median 300 s, share at 5 s 0.00, share at 300 s 0.77
+  regime C gaps: mean count 927, mean 9 s, median 5 s, share at 5 s 0.60, share at 300 s 0.00
+  |change| on gaps shorter than 300 s: median 2.01 C, 90th 5.34 C
+  |change| on 300 s gaps: median 0.17 C, 90th 3.63 C
+  linear reconstruction, mean over draws: RMSE ± draw-to-draw sd / 90th abs error / fraction of time off by more than 1.5 C
+    all: adaptive 1.99±0.21 / 3.19 / 0.28 | minute 3.10±0.09 / 5.25 / 0.43 | five 4.57±0.13 / 7.34 / 0.51
+    A: adaptive 2.04±0.15 / 3.45 / 0.39 | minute 1.86±0.08 / 3.10 / 0.39 | five 2.48±0.08 / 4.04 / 0.51
+    B: adaptive 0.17±0.12 / 0.08 / 0.01 | minute 0.07±0.00 / 0.03 / 0.00 | five 0.20±0.00 / 0.08 / 0.00
+    C: adaptive 2.37±0.39 / 3.75 / 0.33 | minute 4.42±0.14 / 7.42 / 0.68 | five 6.61±0.20 / 10.66 / 0.77
+  Welch spectrum on 85-minute pieces (C^2 in band, coherence with the truth). Slower than that is not in these bands.
+    10s-1min truth 3.10  adaptive 1.13 (coh 0.50)  minute 0.01 (coh 0.04)  five 0.00 (coh 0.02)
+    1-4min truth 3.82  adaptive 2.92 (coh 0.76)  minute 1.01 (coh 0.21)  five 0.01 (coh 0.09)
+    4-8min truth 1.91  adaptive 1.79 (coh 0.83)  minute 1.78 (coh 0.57)  five 0.08 (coh 0.28)
+    8-40min truth 5.05  adaptive 5.15 (coh 0.90)  minute 5.41 (coh 0.84)  five 3.88 (coh 0.50)
+
+-- fast correlation 30 s
+pin error on broken-sky logs: rms 0.020 C, max 0.078 C
+mean truth variance 35.70 C^2
+adaptive samples in the morning, mean over draws: 970 (minute log has 314, 5 min log has 63)
+  regime A gaps: mean count 128, mean 53 s, median 28 s, share at 5 s 0.02, share at 300 s 0.03
+  regime B gaps: mean count 14, mean 272 s, median 300 s, share at 5 s 0.00, share at 300 s 0.82
+  regime C gaps: mean count 827, mean 10 s, median 6 s, share at 5 s 0.49, share at 300 s 0.00
+  |change| on gaps shorter than 300 s: median 1.75 C, 90th 4.65 C
+  |change| on 300 s gaps: median 0.18 C, 90th 3.09 C
+  linear reconstruction, mean over draws: RMSE ± draw-to-draw sd / 90th abs error / fraction of time off by more than 1.5 C
+    all: adaptive 1.71±0.13 / 2.78 / 0.24 | minute 2.56±0.07 / 4.30 / 0.38 | five 4.42±0.13 / 6.78 / 0.49
+    A: adaptive 1.86±0.13 / 3.08 / 0.34 | minute 1.54±0.06 / 2.58 / 0.31 | five 2.36±0.07 / 3.85 / 0.48
+    B: adaptive 0.27±0.22 / 0.08 / 0.01 | minute 0.07±0.00 / 0.03 / 0.00 | five 0.20±0.00 / 0.08 / 0.00
+    C: adaptive 1.95±0.25 / 3.14 / 0.27 | minute 3.65±0.11 / 6.13 / 0.62 | five 6.40±0.21 / 10.36 / 0.75
+  Welch spectrum on 85-minute pieces (C^2 in band, coherence with the truth). Slower than that is not in these bands.
+    10s-1min truth 1.88  adaptive 0.65 (coh 0.47)  minute 0.01 (coh 0.03)  five 0.00 (coh 0.02)
+    1-4min truth 3.42  adaptive 2.58 (coh 0.77)  minute 1.01 (coh 0.27)  five 0.01 (coh 0.10)
+    4-8min truth 2.10  adaptive 2.03 (coh 0.88)  minute 1.78 (coh 0.70)  five 0.08 (coh 0.34)
+    8-40min truth 5.42  adaptive 5.53 (coh 0.94)  minute 5.41 (coh 0.90)  five 3.87 (coh 0.51)
+

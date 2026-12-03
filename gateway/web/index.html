@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky temperature</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1f1a17;
+    --muted: #6b625b;
+    --line: #e4ddd2;
+    --paper: #f4f1ea;
+    --card: #fffdf8;
+    --sky: #1d4e89;
+    --air: #c4550a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.45 system-ui, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 1.7rem; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .updated { color: var(--muted); margin: 0 0 18px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin: 0 0 22px; }
+  .ranges, .units { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, a.nav {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 8px;
+    margin: 0 0 18px;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin: 10px 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats b { font-weight: 650; }
+  .stats span { color: var(--muted); }
+  figure { margin: 8px 0 16px; }
+  figcaption { margin: 0 0 6px; }
+  figcaption strong { font-weight: 650; }
+  figcaption em { color: var(--muted); font-style: normal; margin-left: 8px; }
+  canvas { width: 100%; height: 280px; display: block; touch-action: none; }
+  .note { color: var(--muted); margin: 2px 0 0; font-size: 0.92rem; }
+  .swatch { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 2px; margin-right: 0.3em; vertical-align: -0.05em; }
+  #tip {
+    position: fixed;
+    z-index: 3;
+    display: none;
+    pointer-events: none;
+    background: var(--ink);
+    color: #fffdf8;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    max-width: 280px;
+  }
+  #status:empty { display: none; }
+  #status { color: #9a3412; }
+  @media (max-width: 640px) {
+    main { padding: 18px 12px 40px; }
+    canvas { height: 220px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sky temperature</h1>
+  <p class="updated" id="updated">Loading samples…</p>
+  <p id="status"></p>
+  <div class="controls">
+    <div class="ranges" role="group" aria-label="Time window">
+      <button type="button" data-range="1h" aria-pressed="false">1 h</button>
+      <button type="button" data-range="24h" aria-pressed="true">24 h</button>
+      <button type="button" data-range="7d" aria-pressed="false">7 d</button>
+      <button type="button" data-range="30d" aria-pressed="false">30 d</button>
+      <button type="button" data-range="all" aria-pressed="false">All</button>
+    </div>
+    <div class="units" role="group" aria-label="Temperature unit">
+      <button type="button" data-unit="C" aria-pressed="true">°C</button>
+      <button type="button" data-unit="F" aria-pressed="false">°F</button>
+    </div>
+    <a class="nav" href="system/">System</a>
+  </div>
+  <section>
+    <div class="stats" id="stats"></div>
+    <figure>
+      <figcaption>
+        <strong>Sky and ambient</strong> <em class="temp-unit">°C</em>
+      </figcaption>
+      <canvas id="chart"></canvas>
+      <p class="note" id="note">
+        <span class="swatch" style="background:#1d4e89"></span>Sky is the MLX sensor.
+        <span class="swatch" style="background:#c4550a"></span>Ambient is the BMP air temperature.
+        Each line is drawn through that sensor’s own samples.
+      </p>
+    </figure>
+    <figure>
+      <figcaption>
+        <strong>Sky − ambient and cloud</strong> <em class="temp-unit">°C</em> <em>and oktas</em>
+      </figcaption>
+      <canvas id="cover"></canvas>
+      <p class="note">
+        <span class="swatch" style="background:#5b3a8c"></span>Sky minus the BMP air temperature, at each MLX sample. The screen reading is taken from the BMP samples on either side of that time.
+        <span class="swatch" style="background:#0f766e"></span>Cloud cover is APCADA, in oktas, from that pair and the humidity. The clear-sky coefficients are the published Payerne lowland fit, and the index mainly sees low and middle cloud. The air temperature in the formula is held up to a three-hour smooth, and the variability is taken around a curve, so the screen cooling after sunset is not counted as cloud.
+      </p>
+    </figure>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+const TZ = "America/New_York";
+const GAP = 3 * 3600;
+const NEAR = 600;
+const WINDOWS = { "1h": 3600, "24h": 86400, "7d": 7 * 86400, "30d": 30 * 86400, all: null };
+const state = { range: "24h", unit: "C", data: null };
+
+function unitLabel() { return state.unit === "F" ? "°F" : "°C"; }
+function asTemp(celsius) {
+  if (celsius == null) return null;
+  return state.unit === "F" ? celsius * 9 / 5 + 32 : celsius;
+}
+function centi(v) { return v == null ? null : v / 100; }
+
+function fmtWhen(unix) {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+  }).format(new Date(unix * 1000));
+}
+function fmtClock(unix) {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit",
+  }).format(new Date(unix * 1000));
+}
+function fmtAxis(unix, span) {
+  if (span <= 6 * 3600) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, hour: "numeric", minute: "2-digit",
+    }).format(new Date(unix * 1000));
+  }
+  const withTime = span <= 2 * 86400;
+  const opt = withTime
+    ? { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }
+    : { timeZone: TZ, month: "short", day: "numeric" };
+  return new Intl.DateTimeFormat("en-US", opt).format(new Date(unix * 1000));
+}
+function num(value, digits) {
+  return value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function samples(rows, pick) {
+  const span = WINDOWS[state.range];
+  const end = Math.floor(Date.now() / 1000);
+  const start = span == null ? -Infinity : end - span;
+  const out = [];
+  for (const row of rows || []) {
+    if (row[0] < start) continue;
+    const value = pick(row);
+    if (value == null) continue;
+    out.push([row[0], value]);
+  }
+  return out;
+}
+
+function latest(points) {
+  return points.length ? points[points.length - 1] : null;
+}
+
+function stat(label, point, color, digits, unit) {
+  if (!point) return `<div><span>${label}</span><br><b>—</b></div>`;
+  const shown = num(point[1], digits == null ? 2 : digits);
+  return `<div><span><span class="swatch" style="background:${color}"></span>${label}</span><br><b>${shown} ${unit || unitLabel()}</b><br><span>${fmtWhen(point[0])} ET</span></div>`;
+}
+
+function niceStep(span, ticks) {
+  const rough = span / Math.max(1, ticks);
+  if (!(rough > 0)) return 1;
+  const pow = 10 ** Math.floor(Math.log10(rough));
+  const err = rough / pow;
+  const nice = err >= 7 ? 10 : err >= 3 ? 5 : err >= 1.5 ? 2 : 1;
+  return nice * pow;
+}
+function formatTick(y, step) {
+  const digits = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
+  return y.toFixed(digits);
+}
+
+function draw(canvas, series) {
+  const dpr = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth || 300;
+  const height = canvas.clientHeight || 280;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pad = { l: 52, r: 14, t: 12, b: 28 };
+  const plotW = width - pad.l - pad.r;
+  const plotH = height - pad.t - pad.b;
+  ctx.font = "12px system-ui, sans-serif";
+  ctx.fillStyle = "#6b625b";
+  let t0 = Infinity;
+  let t1 = -Infinity;
+  let yMin = Infinity;
+  let yMax = -Infinity;
+  for (const s of series) {
+    for (const [t, v] of s.points) {
+      t0 = Math.min(t0, t);
+      t1 = Math.max(t1, t);
+      yMin = Math.min(yMin, v);
+      yMax = Math.max(yMax, v);
+    }
+  }
+  if (t0 === Infinity || plotW < 20) {
+    ctx.fillText("No samples in this window", pad.l, pad.t + 22);
+    canvas._layout = null;
+    return;
+  }
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+  const step = niceStep(yMax - yMin, 4);
+  yMin = Math.floor(yMin / step) * step;
+  yMax = Math.ceil(yMax / step) * step;
+  if (yMax === yMin) yMax = yMin + step;
+  const xOf = t => pad.l + (t1 === t0 ? plotW / 2 : ((t - t0) / (t1 - t0)) * plotW);
+  const yOf = v => pad.t + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  ctx.strokeStyle = "#ece6dc";
+  ctx.lineWidth = 1;
+  ctx.textBaseline = "middle";
+  for (let y = yMin; y <= yMax + step * 0.01; y += step) {
+    const py = yOf(y);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, py);
+    ctx.lineTo(width - pad.r, py);
+    ctx.stroke();
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText(formatTick(y, step), 6, py);
+  }
+  ctx.textBaseline = "top";
+  const tickCount = width < 520 ? 3 : 4;
+  let lastRight = -Infinity;
+  for (let i = 0; i < tickCount; i++) {
+    const t = t1 === t0 ? t0 : t0 + ((t1 - t0) * i) / (tickCount - 1);
+    const label = fmtAxis(t, t1 - t0);
+    const textWidth = ctx.measureText(label).width;
+    let x = xOf(t);
+    if (i === tickCount - 1) x = Math.min(x, width - pad.r - textWidth);
+    else if (i > 0) x -= textWidth / 2;
+    if (x < lastRight + 8) continue;
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText(label, x, height - 18);
+    lastRight = x + textWidth;
+  }
+
+  for (const s of series) {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = 1.7;
+    ctx.lineJoin = "round";
+    let drawing = false;
+    let prevT = null;
+    let count = 0;
+    for (const [t, v] of s.points) {
+      if (prevT != null && t - prevT > GAP) drawing = false;
+      const x = xOf(t);
+      const y = yOf(v);
+      if (!drawing) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      drawing = true;
+      prevT = t;
+      count += 1;
+    }
+    ctx.stroke();
+    if (count === 1) {
+      ctx.beginPath();
+      ctx.arc(xOf(s.points[0][0]), yOf(s.points[0][1]), 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  canvas._layout = { series, xOf, pad, plotW, t0, t1 };
+}
+
+function nearest(series, time) {
+  let best = null;
+  let bestDt = Infinity;
+  for (const point of series.points) {
+    const dt = Math.abs(point[0] - time);
+    if (dt < bestDt) { bestDt = dt; best = point; }
+  }
+  return best && bestDt <= NEAR ? best : null;
+}
+
+function showTip(canvas, clientX, clientY) {
+  const tip = document.getElementById("tip");
+  const layout = canvas._layout;
+  if (!layout) { tip.style.display = "none"; return; }
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  if (x < layout.pad.l || x > layout.pad.l + layout.plotW) { tip.style.display = "none"; return; }
+  const span = layout.t1 - layout.t0;
+  const time = span === 0 ? layout.t0 : layout.t0 + ((x - layout.pad.l) / layout.plotW) * span;
+  const lines = [];
+  for (const s of layout.series) {
+    const point = nearest(s, time);
+    if (!point) continue;
+    const digits = s.digits == null ? 2 : s.digits;
+    const unit = s.unitText || unitLabel();
+    lines.push(`<div>${s.name} ${num(point[1], digits)} ${unit} · ${fmtWhen(point[0])} ET</div>`);
+  }
+  if (!lines.length) { tip.style.display = "none"; return; }
+  tip.innerHTML = lines.join("");
+  tip.style.display = "block";
+  const tw = tip.offsetWidth;
+  const th = tip.offsetHeight;
+  let left = clientX + 14;
+  let top = clientY + 14;
+  if (left + tw > window.innerWidth - 8) left = clientX - tw - 14;
+  if (top + th > window.innerHeight - 8) top = clientY - th - 14;
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function asDelta(celsius) {
+  if (celsius == null) return null;
+  return state.unit === "F" ? celsius * 9 / 5 : celsius;
+}
+
+function localWhen(unix) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, hourCycle: "h23",
+    year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric",
+  }).formatToParts(new Date(unix * 1000)).map(part => [part.type, part.value]));
+  let hour = Number(parts.hour);
+  if (hour === 24) hour = 0;
+  hour += Number(parts.minute) / 60 + Number(parts.second) / 3600;
+  const year = Number(parts.year);
+  const doy = Math.floor((Date.UTC(year, Number(parts.month) - 1, Number(parts.day)) - Date.UTC(year, 0, 1)) / 86400000) + 1;
+  return { hour, doy };
+}
+
+function annualCoeff(summer, winter, doy) {
+  const mean = (summer + winter) / 2;
+  const amp = winter - mean;
+  return mean + amp * Math.cos(2 * Math.PI * (doy - 1) / 365 - Math.PI / 4);
+}
+
+function diurnalCoeff(night, day, hour) {
+  const mean = (night + day) / 2;
+  const amp = night - mean;
+  return mean + amp * Math.cos(2 * Math.PI * hour / 24 - Math.PI / 4);
+}
+
+function payerneCoeff(unix) {
+  const when = localWhen(unix);
+  const k = diurnalCoeff(
+    annualCoeff(0.475, 0.481, when.doy),
+    annualCoeff(0.431, 0.442, when.doy),
+    when.hour,
+  );
+  const shift = diurnalCoeff(
+    annualCoeff(0.015, 0.034, when.doy),
+    annualCoeff(0.015, 0.022, when.doy),
+    when.hour,
+  );
+  return k + shift;
+}
+
+function vaporPressurePa(tempC, rhPercent) {
+  const saturation = 611.21 * Math.exp(17.502 * tempC / (tempC + 240.97));
+  return saturation * rhPercent / 100;
+}
+
+function screenAt(screen, time) {
+  const n = screen.length;
+  if (!n) return null;
+  if (time <= screen[0].t) return Math.abs(screen[0].t - time) <= 300 ? screen[0] : null;
+  if (time >= screen[n - 1].t) return Math.abs(screen[n - 1].t - time) <= 300 ? screen[n - 1] : null;
+  let lo = 0;
+  let hi = n - 1;
+  while (lo + 1 < hi) {
+    const mid = (lo + hi) >> 1;
+    if (screen[mid].t <= time) lo = mid;
+    else hi = mid;
+  }
+  const gap = screen[hi].t - screen[lo].t;
+  if (gap > 600) {
+    const near = time - screen[lo].t <= screen[hi].t - time ? screen[lo] : screen[hi];
+    return Math.abs(near.t - time) <= 300 ? near : null;
+  }
+  const weight = (time - screen[lo].t) / gap;
+  return {
+    t: time,
+    air: screen[lo].air + (screen[hi].air - screen[lo].air) * weight,
+    rh: screen[lo].rh + (screen[hi].rh - screen[lo].rh) * weight,
+  };
+}
+
+function solve3(matrix, values) {
+  const rows = matrix.map((row, i) => row.concat(values[i]));
+  for (let col = 0; col < 3; col++) {
+    let pivot = col;
+    for (let r = col + 1; r < 3; r++) {
+      if (Math.abs(rows[r][col]) > Math.abs(rows[pivot][col])) pivot = r;
+    }
+    if (Math.abs(rows[pivot][col]) < 1e-9) return null;
+    const swap = rows[col];
+    rows[col] = rows[pivot];
+    rows[pivot] = swap;
+    const scale = rows[col][col];
+    for (let c = col; c < 4; c++) rows[col][c] /= scale;
+    for (let r = 0; r < 3; r++) {
+      if (r === col) continue;
+      const factor = rows[r][col];
+      for (let c = col; c < 4; c++) rows[r][c] -= factor * rows[col][c];
+    }
+  }
+  return [rows[0][3], rows[1][3], rows[2][3]];
+}
+
+function residualStdev(samples) {
+  const n = samples.length;
+  if (n < 3) return null;
+  const t0 = samples[0].t;
+  if (n < 4) {
+    let sumT = 0;
+    let sumY = 0;
+    let sumTT = 0;
+    let sumTY = 0;
+    for (const sample of samples) {
+      const u = (sample.t - t0) / 3600;
+      sumT += u;
+      sumY += sample.y;
+      sumTT += u * u;
+      sumTY += u * sample.y;
+    }
+    const denom = n * sumTT - sumT * sumT;
+    const slope = denom === 0 ? 0 : (n * sumTY - sumT * sumY) / denom;
+    const intercept = (sumY - slope * sumT) / n;
+    let ss = 0;
+    for (const sample of samples) {
+      const residual = sample.y - (intercept + slope * (sample.t - t0) / 3600);
+      ss += residual * residual;
+    }
+    return Math.sqrt(ss / (n - 2));
+  }
+  let s0 = 0;
+  let s1 = 0;
+  let s2 = 0;
+  let s3 = 0;
+  let s4 = 0;
+  let y0 = 0;
+  let y1 = 0;
+  let y2 = 0;
+  for (const sample of samples) {
+    const u = (sample.t - t0) / 3600;
+    const u2 = u * u;
+    s0 += 1;
+    s1 += u;
+    s2 += u2;
+    s3 += u2 * u;
+    s4 += u2 * u2;
+    y0 += sample.y;
+    y1 += u * sample.y;
+    y2 += u2 * sample.y;
+  }
+  const coeff = solve3(
+    [[s0, s1, s2], [s1, s2, s3], [s2, s3, s4]],
+    [y0, y1, y2],
+  );
+  if (!coeff) return null;
+  let ss = 0;
+  for (const sample of samples) {
+    const u = (sample.t - t0) / 3600;
+    const fit = coeff[0] + coeff[1] * u + coeff[2] * u * u;
+    const residual = sample.y - fit;
+    ss += residual * residual;
+  }
+  return Math.sqrt(ss / (n - 3));
+}
+
+function oktas(cfi, eac, wander) {
+  if (cfi <= 1) {
+    if (wander <= 0.5) return 0;
+    if (wander <= 2) return 1;
+    return 2;
+  }
+  const capped = Math.min(eac, 0.99);
+  const z = (1 - capped) / capped;
+  const a = 1 + 0.12 * z;
+  const b = 1 + 0.21 * z;
+  const c = 1 + 0.38 * z;
+  if (cfi <= a) {
+    if (wander <= 1) return 1;
+    if (wander <= 2) return 2;
+    return 3;
+  }
+  if (cfi <= b) return wander <= 1 ? 2 : 4;
+  if (cfi <= c) return wander <= 4 ? 5 : 6;
+  if (wander > 8) return 6;
+  if (wander > 2) return 7;
+  return 8;
+}
+
+function skyContrast(mlx, bmp) {
+  const screen = [];
+  for (const row of bmp || []) {
+    const air = centi(row[1]);
+    const rh = centi(row[2]);
+    if (air == null || rh == null) continue;
+    screen.push({ t: row[0], air, rh });
+  }
+  const sky = [];
+  for (const row of mlx || []) {
+    const value = centi(row[1]);
+    if (value == null) continue;
+    sky.push({ t: row[0], sky: value });
+  }
+  const delta = [];
+  const cover = [];
+  const flux = [];
+  const sigma = 5.670374419e-8;
+  const columnTauS = 3 * 3600;
+  let columnAir = null;
+  let columnAt = null;
+  for (const sample of sky) {
+    const air = screenAt(screen, sample.t);
+    if (!air || !(air.rh >= 0)) continue;
+    delta.push([sample.t, sample.sky - air.air]);
+    if (columnAir == null) {
+      columnAir = air.air;
+      columnAt = sample.t;
+    } else {
+      const elapsed = Math.max(0, sample.t - columnAt);
+      const blend = 1 - Math.exp(-elapsed / columnTauS);
+      columnAir += blend * (air.air - columnAir);
+      columnAt = sample.t;
+    }
+    const reference = Math.max(air.air, columnAir);
+    const skyK = sample.sky + 273.15;
+    const airK = reference + 273.15;
+    if (!(skyK > 150) || !(airK > 200)) continue;
+    const vapor = vaporPressurePa(air.air, air.rh);
+    if (!(vapor > 0)) continue;
+    const clear = 0.23 + payerneCoeff(sample.t) * Math.pow(vapor / airK, 1 / 7);
+    if (!(clear > 0.05)) continue;
+    const apparent = Math.pow(skyK / airK, 4);
+    const ldr = sigma * Math.pow(skyK, 4);
+    flux.push({ t: sample.t, y: ldr });
+    const hour = [];
+    for (let i = flux.length - 1; i >= 0; i--) {
+      if (sample.t - flux[i].t > 3600) break;
+      hour.push(flux[i]);
+    }
+    const wander = residualStdev(hour);
+    if (wander == null) continue;
+    cover.push([sample.t, oktas(apparent / clear, clear, wander)]);
+  }
+  return { delta, cover };
+}
+
+function drawSplit(canvas, left, right) {
+  const dpr = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth || 300;
+  const height = canvas.clientHeight || 280;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pad = { l: 52, r: 36, t: 12, b: 28 };
+  const plotW = width - pad.l - pad.r;
+  const plotH = height - pad.t - pad.b;
+  ctx.font = "12px system-ui, sans-serif";
+  const series = [left, right].filter(s => s.points.length);
+  let t0 = Infinity;
+  let t1 = -Infinity;
+  let yMin = Infinity;
+  let yMax = -Infinity;
+  for (const [t, v] of left.points) {
+    t0 = Math.min(t0, t);
+    t1 = Math.max(t1, t);
+    yMin = Math.min(yMin, v);
+    yMax = Math.max(yMax, v);
+  }
+  for (const [t] of right.points) {
+    t0 = Math.min(t0, t);
+    t1 = Math.max(t1, t);
+  }
+  if (t0 === Infinity || plotW < 20) {
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText("No samples in this window", pad.l, pad.t + 22);
+    canvas._layout = null;
+    return;
+  }
+  if (yMin === Infinity) { yMin = -1; yMax = 1; }
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+  const step = niceStep(yMax - yMin, 4);
+  yMin = Math.floor(yMin / step) * step;
+  yMax = Math.ceil(yMax / step) * step;
+  if (yMax === yMin) yMax = yMin + step;
+  const xOf = t => pad.l + (t1 === t0 ? plotW / 2 : ((t - t0) / (t1 - t0)) * plotW);
+  const yLeft = v => pad.t + ((yMax - v) / (yMax - yMin)) * plotH;
+  const yRight = v => pad.t + ((8 - v) / 8) * plotH;
+
+  ctx.strokeStyle = "#ece6dc";
+  ctx.lineWidth = 1;
+  ctx.textBaseline = "middle";
+  for (let y = yMin; y <= yMax + step * 0.01; y += step) {
+    const py = yLeft(y);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, py);
+    ctx.lineTo(width - pad.r, py);
+    ctx.stroke();
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText(formatTick(y, step), 6, py);
+  }
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#0f766e";
+  for (let okta = 0; okta <= 8; okta += 2) {
+    ctx.fillText(String(okta), width - 4, yRight(okta));
+  }
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#6b625b";
+  const tickCount = width < 520 ? 3 : 4;
+  let lastRight = -Infinity;
+  for (let i = 0; i < tickCount; i++) {
+    const t = t1 === t0 ? t0 : t0 + ((t1 - t0) * i) / (tickCount - 1);
+    const label = fmtAxis(t, t1 - t0);
+    const textWidth = ctx.measureText(label).width;
+    let x = xOf(t);
+    if (i === tickCount - 1) x = Math.min(x, width - pad.r - textWidth);
+    else if (i > 0) x -= textWidth / 2;
+    if (x < lastRight + 8) continue;
+    ctx.fillText(label, x, height - 18);
+    lastRight = x + textWidth;
+  }
+
+  const strokes = [
+    { series: left, yOf: yLeft },
+    { series: right, yOf: yRight },
+  ];
+  for (const stroke of strokes) {
+    const s = stroke.series;
+    if (!s.points.length) continue;
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = 1.7;
+    ctx.lineJoin = "round";
+    let drawing = false;
+    let prevT = null;
+    let count = 0;
+    for (const [t, v] of s.points) {
+      if (prevT != null && t - prevT > GAP) drawing = false;
+      const x = xOf(t);
+      const y = stroke.yOf(v);
+      if (!drawing) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      drawing = true;
+      prevT = t;
+      count += 1;
+    }
+    ctx.stroke();
+    if (count === 1) {
+      ctx.beginPath();
+      ctx.arc(xOf(s.points[0][0]), stroke.yOf(s.points[0][1]), 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  canvas._layout = { series, xOf, pad, plotW, t0, t1 };
+}
+
+function render() {
+  if (!state.data) return;
+  const when = fmtWhen(state.data.generated);
+  const checked = fmtClock(Math.floor(Date.now() / 1000));
+  document.getElementById("updated").textContent = `Checked ${checked} ET · samples through ${when} ET`;
+  document.querySelectorAll(".temp-unit").forEach(el => { el.textContent = unitLabel(); });
+  const sky = samples(state.data.mlx, row => asTemp(centi(row[1])));
+  const air = samples(state.data.bmp, row => asTemp(centi(row[1])));
+  const span = WINDOWS[state.range];
+  const end = Math.floor(Date.now() / 1000);
+  const start = span == null ? -Infinity : end - span;
+  const contrast = skyContrast(state.data.mlx, state.data.bmp);
+  const delta = contrast.delta.filter(point => point[0] >= start).map(point => [point[0], asDelta(point[1])]);
+  const cover = contrast.cover.filter(point => point[0] >= start);
+  document.getElementById("stats").innerHTML = [
+    stat("Sky", latest(sky), "#1d4e89"),
+    stat("Ambient", latest(air), "#c4550a"),
+    stat("Sky − ambient", latest(delta), "#5b3a8c"),
+    stat("Cloud", latest(cover), "#0f766e", 0, "oktas"),
+  ].join("");
+  draw(document.getElementById("chart"), [
+    { name: "Sky", color: "#1d4e89", points: sky },
+    { name: "Ambient", color: "#c4550a", points: air },
+  ]);
+  drawSplit(document.getElementById("cover"),
+    { name: "Sky − ambient", color: "#5b3a8c", points: delta },
+    { name: "Cloud", color: "#0f766e", points: cover, digits: 0, unitText: "oktas" },
+  );
+}
+
+function pressRange() {
+  for (const item of document.querySelectorAll(".ranges button")) {
+    item.setAttribute("aria-pressed", item.dataset.range === state.range ? "true" : "false");
+  }
+}
+try {
+  const savedRange = localStorage.getItem("skytemp-range");
+  if (savedRange && Object.prototype.hasOwnProperty.call(WINDOWS, savedRange)) state.range = savedRange;
+} catch (err) { /* the page still works if storage is blocked */ }
+pressRange();
+document.querySelector(".ranges").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || !Object.prototype.hasOwnProperty.call(WINDOWS, button.dataset.range)) return;
+  state.range = button.dataset.range;
+  try { localStorage.setItem("skytemp-range", state.range); } catch (err) { /* ignore */ }
+  pressRange();
+  render();
+});
+
+try {
+  if (localStorage.getItem("skytemp-unit") === "F") state.unit = "F";
+} catch (err) { /* the page still works if storage is blocked */ }
+for (const item of document.querySelectorAll(".units button")) {
+  item.setAttribute("aria-pressed", item.dataset.unit === state.unit ? "true" : "false");
+}
+document.querySelector(".units").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  state.unit = button.dataset.unit;
+  try { localStorage.setItem("skytemp-unit", state.unit); } catch (err) { /* ignore */ }
+  for (const item of document.querySelectorAll(".units button")) {
+    item.setAttribute("aria-pressed", item === button ? "true" : "false");
+  }
+  render();
+});
+
+for (const canvas of document.querySelectorAll("canvas")) {
+  canvas.addEventListener("mousemove", event => showTip(canvas, event.clientX, event.clientY));
+  canvas.addEventListener("mouseleave", () => { document.getElementById("tip").style.display = "none"; });
+}
+
+let lastPayload = "";
+async function load() {
+  try {
+    const response = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("data.json " + response.status);
+    const text = await response.text();
+    document.getElementById("status").textContent = "";
+    if (text !== lastPayload) {
+      lastPayload = text;
+      state.data = JSON.parse(text);
+    }
+    if (state.data) render();
+  } catch (err) {
+    document.getElementById("status").textContent = "The sample file did not load.";
+  }
+}
+window.addEventListener("resize", () => { if (state.data) render(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") load();
+});
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

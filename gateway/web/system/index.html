@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky temperature</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1f1a17;
+    --muted: #6b625b;
+    --line: #e4ddd2;
+    --paper: #f4f1ea;
+    --card: #fffdf8;
+    --sky: #1d4e89;
+    --air: #c4550a;
+    --humid: #0f766e;
+    --press: #5b3a8c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.45 system-ui, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 1.7rem; font-weight: 650; margin: 0 0 4px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.15rem; margin: 0; }
+  h3.bus { font-size: 0.95rem; font-weight: 650; margin: 14px 0 0; }
+  .updated { color: var(--muted); margin: 0 0 18px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin: 0 0 22px; }
+  .ranges, .units { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  a.nav {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 16px 8px;
+    margin: 0 0 18px;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin: 10px 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats b { font-weight: 650; }
+  .stats span { color: var(--muted); }
+  .sense {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px 16px;
+    margin: 10px 0 12px;
+    padding: 12px 12px 10px;
+    background: var(--paper);
+    border-radius: 10px;
+  }
+  .sense b { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .sense span { color: var(--muted); font-size: 0.86rem; }
+  .sense b.identity, a.part {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  a.part { color: var(--ink); }
+  figure { margin: 8px 0 16px; }
+  figcaption { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+  figcaption strong { font-weight: 650; }
+  figcaption em { color: var(--muted); font-style: normal; }
+  figcaption select {
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  canvas { width: 100%; height: 240px; display: block; touch-action: none; }
+  .note { color: var(--muted); margin: 2px 0 0; font-size: 0.92rem; }
+  #tip {
+    position: fixed;
+    z-index: 3;
+    display: none;
+    pointer-events: none;
+    background: var(--ink);
+    color: #fffdf8;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    max-width: 240px;
+  }
+  #status:empty, #settings-message:empty { display: none; }
+  #status, #settings-message.error { color: #9a3412; }
+  #settings-message { color: var(--muted); }
+  .settings form { margin: 14px 0 18px; }
+  .settings input {
+    display: block;
+    width: min(100%, 240px);
+    margin-top: 6px;
+    font: inherit;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  button:disabled { opacity: 0.45; cursor: default; }
+  @media (max-width: 640px) {
+    main { padding: 18px 12px 40px; }
+    canvas { height: 200px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sky temperature</h1>
+  <p class="updated" id="updated">Loading samples…</p>
+  <p id="status"></p>
+  <div class="controls">
+    <div class="ranges" role="group" aria-label="Time window">
+      <button type="button" data-range="1h" aria-pressed="false">1 h</button>
+      <button type="button" data-range="24h" aria-pressed="true">24 h</button>
+      <button type="button" data-range="7d" aria-pressed="false">7 d</button>
+      <button type="button" data-range="30d" aria-pressed="false">30 d</button>
+      <button type="button" data-range="all" aria-pressed="false">All</button>
+    </div>
+    <div class="units" role="group" aria-label="Temperature unit">
+      <button type="button" data-unit="C" aria-pressed="true">°C</button>
+      <button type="button" data-unit="F" aria-pressed="false">°F</button>
+    </div>
+    <button type="button" id="settings-open" aria-pressed="false">Settings</button>
+    <a class="nav" href="../">Overview</a>
+  </div>
+
+  <section class="settings" id="settings" hidden>
+    <h2>Settings</h2>
+    <p class="note">Deleting removes the copies stored for this page. The boards keep their own logs, and those older samples are not downloaded again. Samples taken after the delete still show up.</p>
+    <form action="../delete.php" method="post">
+      <input type="hidden" name="which" value="mlx">
+      <h3>MLX</h3>
+      <p class="note" id="mlx-count"></p>
+      <label>Type yes to delete the MLX records
+        <input name="confirm" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" disabled>Delete MLX records</button>
+    </form>
+    <form action="../delete.php" method="post">
+      <input type="hidden" name="which" value="bmp">
+      <h3>BMP</h3>
+      <p class="note" id="bmp-count"></p>
+      <label>Type yes to delete the BMP records
+        <input name="confirm" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" disabled>Delete BMP records</button>
+    </form>
+    <form action="../delete.php" method="post">
+      <input type="hidden" name="which" value="both">
+      <h3>Both</h3>
+      <label>Type yes to delete the MLX and BMP records
+        <input name="confirm" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" disabled>Delete both</button>
+    </form>
+    <button type="button" id="settings-close">Back to charts</button>
+    <p id="settings-message"></p>
+  </section>
+
+  <div id="readings">
+  <section>
+    <h2>Sky Temperature Logger</h2>
+    <div class="sense" id="mlx-sense"></div>
+    <h3 class="bus">I2C</h3>
+    <div class="sense" id="mlx-i2c"></div>
+    <figure>
+      <figcaption>
+        <select id="mlx-chart" aria-label="Sky logger chart">
+          <option value="temp">Sky and ambient</option>
+          <option value="bat">Battery</option>
+        </select>
+        <em id="mlx-chart-unit">°C</em>
+      </figcaption>
+      <canvas id="mlx-plot"></canvas>
+      <p class="note" id="note-mlx">Sky and ambient, in °C.</p>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Stevenson Screen Temperature, Humidity, Pressure</h2>
+    <div class="sense" id="bmp-sense"></div>
+    <h3 class="bus">I2C</h3>
+    <div class="sense" id="bmp-i2c"></div>
+    <figure>
+      <figcaption>
+        <select id="bmp-chart" aria-label="Screen chart">
+          <option value="temp">Air temp</option>
+          <option value="hum">Humidity</option>
+          <option value="press">Pressure</option>
+          <option value="bat">Battery</option>
+        </select>
+        <em id="bmp-chart-unit">°C</em>
+      </figcaption>
+      <canvas id="bmp-plot"></canvas>
+      <p class="note" id="note-bmp">Air temperature, in °C.</p>
+    </figure>
+  </section>
+  </div>
+</main>
+<div id="tip"></div>
+<script>
+const TZ = "America/New_York";
+const GAP = 3 * 3600;
+const WINDOWS = { "1h": 3600, "24h": 86400, "7d": 7 * 86400, "30d": 30 * 86400, all: null };
+const state = { range: "24h", unit: "C", mlxChart: "temp", bmpChart: "temp", data: null };
+
+const mlxCharts = {
+  temp: {
+    charge: false,
+    unit: () => unitLabel(),
+    note: () => `Sky and ambient, in ${unitLabel()}.`,
+    series: [
+      { color: "#1d4e89", name: "Sky", unit: "temp", value: r => asTemp(centi(r[1])) },
+      { color: "#c4550a", name: "Ambient", unit: "temp", value: r => asTemp(centi(r[2])) },
+    ],
+  },
+  bat: {
+    charge: true,
+    unit: () => "V",
+    note: () => "Green bands are samples taken while the charger was on.",
+    series: [
+      { color: "#3f6212", name: "Battery", unit: "V", value: r => volts(r[3]) },
+    ],
+  },
+};
+
+const bmpCharts = {
+  temp: {
+    charge: false,
+    unit: () => unitLabel(),
+    note: () => `Air temperature, in ${unitLabel()}.`,
+    series: [
+      { color: "#c4550a", name: "Air", unit: "temp", value: r => asTemp(centi(r[1])) },
+    ],
+  },
+  hum: {
+    charge: false,
+    unit: () => "%",
+    note: () => "Relative humidity, in percent.",
+    series: [
+      { color: "#0f766e", name: "Humidity", unit: "%", value: r => centi(r[2]) },
+    ],
+  },
+  press: {
+    charge: false,
+    unit: () => "hPa",
+    note: () => "Station pressure, in hPa. It is not reduced to sea level.",
+    series: [
+      { color: "#5b3a8c", name: "Pressure", unit: "hPa", value: r => r[3] == null ? null : r[3] / 100 },
+    ],
+  },
+  bat: {
+    charge: true,
+    unit: () => "V",
+    note: () => "Green bands are samples taken while the charger was on.",
+    series: [
+      { color: "#3f6212", name: "Battery", unit: "V", value: r => volts(r[4]) },
+    ],
+  },
+};
+
+function centi(v) { return v == null ? null : v / 100; }
+function volts(v) { return v == null ? null : v / 1000; }
+function unitLabel() { return state.unit === "F" ? "°F" : "°C"; }
+function asTemp(celsius) {
+  if (celsius == null) return null;
+  return state.unit === "F" ? celsius * 9 / 5 + 32 : celsius;
+}
+function asDelta(celsius) {
+  if (celsius == null) return null;
+  return state.unit === "F" ? celsius * 9 / 5 : celsius;
+}
+function seriesUnit(kind) {
+  if (kind === "temp" || kind === "delta") return unitLabel();
+  return kind;
+}
+
+function fmtWhen(unix, withTime) {
+  const opt = withTime
+    ? { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }
+    : { timeZone: TZ, month: "short", day: "numeric" };
+  return new Intl.DateTimeFormat("en-US", opt).format(new Date(unix * 1000));
+}
+
+function fmtClock(unix) {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit",
+  }).format(new Date(unix * 1000));
+}
+
+function fmtAxis(unix, span) {
+  if (span <= 6 * 3600) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, hour: "numeric", minute: "2-digit",
+    }).format(new Date(unix * 1000));
+  }
+  return fmtWhen(unix, span <= 2 * 86400);
+}
+
+function num(value, digits) {
+  return value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function renderStats() {
+  const mlx = state.data.mlx || [];
+  const bmp = state.data.bmp || [];
+  const label = unitLabel();
+  renderSense("mlx-sense", deviceOf("mlx"));
+  renderMlxBus(mlx, label);
+  renderSense("bmp-sense", deviceOf("bmp"));
+  renderBmpBus(bmp, label);
+}
+
+function renderMlxBus(rows, label) {
+  let sky = null;
+  let ambient = null;
+  let when = null;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const s = centi(rows[i][1]);
+    const a = centi(rows[i][2]);
+    if (s == null && a == null) continue;
+    sky = s == null ? null : `${num(asTemp(s), 2)} ${label}`;
+    ambient = a == null ? null : `${num(asTemp(a), 2)} ${label}`;
+    when = fmtWhen(rows[i][0], true);
+    break;
+  }
+  document.getElementById("mlx-i2c").innerHTML = [
+    `<div><span>Part</span><br><a class="part" href="../docs/MLX90614.pdf">MLX90614ESF-DCI</a></div>`,
+    senseField("Sky", sky, false),
+    senseField("Ambient", ambient, false),
+    senseField("Time", when, false),
+  ].join("");
+}
+
+function renderBmpBus(rows, label) {
+  let air = null;
+  let humidity = null;
+  let pressure = null;
+  let when = null;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const t = centi(rows[i][1]);
+    const h = centi(rows[i][2]);
+    const p = rows[i][3] == null ? null : rows[i][3] / 100;
+    if (t == null && h == null && p == null) continue;
+    air = t == null ? null : `${num(asTemp(t), 2)} ${label}`;
+    humidity = h == null ? null : `${num(h, 1)} %`;
+    pressure = p == null ? null : `${num(p, 2)} hPa`;
+    when = fmtWhen(rows[i][0], true);
+    break;
+  }
+  document.getElementById("bmp-i2c").innerHTML = [
+    `<div><span>Part</span><br><a class="part" href="../docs/BME280.pdf">BME280</a></div>`,
+    senseField("Air", air, false),
+    senseField("Humidity", humidity, false),
+    senseField("Pressure", pressure, false),
+    senseField("Time", when, false),
+  ].join("");
+}
+
+function renderSense(id, device) {
+  const die = device.die == null ? null : asTemp(device.die / 100);
+  const dieText = die == null ? null : `${num(die, 2)} ${unitLabel()}`;
+  const synced = device.synced ? fmtWhen(device.synced, true) : null;
+  document.getElementById(id).innerHTML = [
+    partField(device.part),
+    senseField("Firmware", device.firmware, true),
+    senseField("Name", device.name, true),
+    senseField("Address", device.ble, true),
+    senseField("Die", dieText, false),
+    senseField("Last sync", synced, false),
+  ].join("");
+}
+
+function partField(part) {
+  if (part == null) return senseField("Part", null, true);
+  const hex = "0x" + part.toString(16).padStart(8, "0");
+  if (part !== 0x52840) return senseField("Part", hex, true);
+  const text = escapeHtml(`nRF52840 ${hex}`);
+  return `<div><span>Part</span><br><a class="part" href="../docs/SeeedSense.pdf">${text}</a></div>`;
+}
+
+function senseField(label, value, mono) {
+  const shown = value == null || value === "" ? "—" : escapeHtml(String(value));
+  const cls = mono ? "identity" : "";
+  return `<div><span>${label}</span><br><b class="${cls}">${shown}</b></div>`;
+}
+
+function deviceOf(name) {
+  const devices = state.data && state.data.devices;
+  return (devices && devices[name]) || {};
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+}
+
+function windowRows(rows) {
+  const span = WINDOWS[state.range];
+  if (span == null || !rows.length) return rows;
+  const end = Math.floor(Date.now() / 1000);
+  const start = end - span;
+  return rows.filter(row => row[0] >= start);
+}
+
+function niceStep(span, ticks) {
+  const rough = span / Math.max(1, ticks);
+  if (!(rough > 0)) return 1;
+  const pow = 10 ** Math.floor(Math.log10(rough));
+  const err = rough / pow;
+  const nice = err >= 7 ? 10 : err >= 3 ? 5 : err >= 1.5 ? 2 : 1;
+  return nice * pow;
+}
+
+function formatTick(y, step) {
+  const digits = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
+  return y.toFixed(digits);
+}
+
+function draw(canvas, rows, series, showCharge) {
+  const dpr = window.devicePixelRatio || 1;
+  const width = canvas.clientWidth || 300;
+  const height = canvas.clientHeight || 240;
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pad = { l: 52, r: 14, t: 12, b: 28 };
+  const plotW = width - pad.l - pad.r;
+  const plotH = height - pad.t - pad.b;
+  ctx.font = "12px system-ui, sans-serif";
+  ctx.fillStyle = "#6b625b";
+  if (!rows.length || plotW < 20) {
+    ctx.fillText("No samples in this window", pad.l, pad.t + 22);
+    canvas._layout = null;
+    return;
+  }
+  const prepared = series.map(s => ({ ...s, values: rows.map(s.value) }));
+  let yMin = Infinity;
+  let yMax = -Infinity;
+  for (const s of prepared) {
+    for (const v of s.values) {
+      if (v == null) continue;
+      yMin = Math.min(yMin, v);
+      yMax = Math.max(yMax, v);
+    }
+  }
+  if (yMin === Infinity) {
+    ctx.fillText("No samples in this window", pad.l, pad.t + 22);
+    canvas._layout = null;
+    return;
+  }
+  if (yMin === yMax) { yMin -= 1; yMax += 1; }
+  const step = niceStep(yMax - yMin, 4);
+  yMin = Math.floor(yMin / step) * step;
+  yMax = Math.ceil(yMax / step) * step;
+  if (yMax === yMin) yMax = yMin + step;
+  const t0 = rows[0][0];
+  const t1 = rows[rows.length - 1][0];
+  const xOf = t => pad.l + (t1 === t0 ? plotW / 2 : ((t - t0) / (t1 - t0)) * plotW);
+  const yOf = v => pad.t + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  ctx.strokeStyle = "#ece6dc";
+  ctx.lineWidth = 1;
+  ctx.textBaseline = "middle";
+  for (let y = yMin; y <= yMax + step * 0.01; y += step) {
+    const py = yOf(y);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, py);
+    ctx.lineTo(width - pad.r, py);
+    ctx.stroke();
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText(formatTick(y, step), 6, py);
+  }
+  ctx.textBaseline = "top";
+  const tickCount = width < 520 ? 3 : 4;
+  let lastRight = -Infinity;
+  for (let i = 0; i < tickCount; i++) {
+    const t = t1 === t0 ? t0 : t0 + ((t1 - t0) * i) / (tickCount - 1);
+    const label = fmtAxis(t, t1 - t0);
+    const textWidth = ctx.measureText(label).width;
+    let x = xOf(t);
+    if (i === tickCount - 1) x = Math.min(x, width - pad.r - textWidth);
+    else if (i > 0) x -= textWidth / 2;
+    if (x < lastRight + 8) continue;
+    ctx.fillStyle = "#6b625b";
+    ctx.fillText(label, x, height - 18);
+    lastRight = x + textWidth;
+  }
+
+  if (showCharge) {
+    ctx.fillStyle = "rgba(46, 125, 70, 0.18)";
+    let start = null;
+    const close = end => {
+      if (start == null) return;
+      const x1 = xOf(rows[start][0]);
+      const x2 = xOf(rows[end][0]);
+      ctx.fillRect(Math.min(x1, x2), pad.t, Math.max(3, Math.abs(x2 - x1)), plotH);
+      start = null;
+    };
+    rows.forEach((row, i) => {
+      const on = row[row.length - 1] === 1 && series[0].value(row) != null;
+      if (on && start == null) start = i;
+      if (!on && start != null) close(Math.max(start, i - 1));
+    });
+    close(rows.length - 1);
+  }
+
+  for (const s of prepared) {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.fillStyle = s.color;
+    ctx.lineWidth = 1.7;
+    ctx.lineJoin = "round";
+    let drawing = false;
+    let prevT = null;
+    let count = 0;
+    s.values.forEach((v, i) => {
+      if (v == null) { drawing = false; prevT = null; return; }
+      const t = rows[i][0];
+      if (prevT != null && t - prevT > GAP) drawing = false;
+      const x = xOf(t);
+      const y = yOf(v);
+      if (!drawing) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      drawing = true;
+      prevT = t;
+      count += 1;
+    });
+    ctx.stroke();
+    if (count === 1) {
+      const i = s.values.findIndex(v => v != null);
+      ctx.beginPath();
+      ctx.arc(xOf(rows[i][0]), yOf(s.values[i]), 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  canvas._layout = { rows, series, xOf, pad, plotH };
+}
+
+function render() {
+  if (!state.data) return;
+  const when = fmtWhen(state.data.generated, true);
+  const mlxN = (state.data.mlx || []).length;
+  const bmpN = (state.data.bmp || []).length;
+  const checked = fmtClock(Math.floor(Date.now() / 1000));
+  document.getElementById("updated").textContent =
+    `Checked ${checked} ET · samples through ${when} ET · ${mlxN.toLocaleString("en-US")} MLX samples · ${bmpN.toLocaleString("en-US")} BMP samples`;
+  const mlxChart = mlxCharts[state.mlxChart] || mlxCharts.temp;
+  document.getElementById("mlx-chart-unit").textContent = mlxChart.unit();
+  document.getElementById("note-mlx").textContent = mlxChart.note();
+  const bmpChart = bmpCharts[state.bmpChart] || bmpCharts.temp;
+  document.getElementById("bmp-chart-unit").textContent = bmpChart.unit();
+  document.getElementById("note-bmp").textContent = bmpChart.note();
+  renderStats();
+  draw(document.getElementById("mlx-plot"), windowRows(state.data.mlx || []), mlxChart.series, mlxChart.charge);
+  draw(document.getElementById("bmp-plot"), windowRows(state.data.bmp || []), bmpChart.series, bmpChart.charge);
+}
+
+function nearest(canvas, clientX) {
+  const layout = canvas._layout;
+  if (!layout) return null;
+  const rect = canvas.getBoundingClientRect();
+  const x = clientX - rect.left;
+  let best = 0;
+  let bestDist = Infinity;
+  layout.rows.forEach((row, i) => {
+    const dist = Math.abs(layout.xOf(row[0]) - x);
+    if (dist < bestDist) { bestDist = dist; best = i; }
+  });
+  if (bestDist > 28) return null;
+  return best;
+}
+
+function showTip(canvas, index, clientX, clientY) {
+  const tip = document.getElementById("tip");
+  const layout = canvas._layout;
+  const row = layout.rows[index];
+  const lines = [`<div>${fmtWhen(row[0], true)} ET</div>`];
+  for (const s of layout.series) {
+    const value = s.value(row);
+    if (value == null) continue;
+    lines.push(`<div>${s.name} ${num(value, Math.abs(value) >= 100 ? 1 : 2)} ${seriesUnit(s.unit)}</div>`);
+  }
+  if (lines.length === 1) { tip.style.display = "none"; return; }
+  tip.innerHTML = lines.join("");
+  tip.style.display = "block";
+  const tw = tip.offsetWidth;
+  const th = tip.offsetHeight;
+  let left = clientX + 14;
+  let top = clientY + 14;
+  if (left + tw > window.innerWidth - 8) left = clientX - tw - 14;
+  if (top + th > window.innerHeight - 8) top = clientY - th - 14;
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function pressRange() {
+  for (const item of document.querySelectorAll(".ranges button")) {
+    item.setAttribute("aria-pressed", item.dataset.range === state.range ? "true" : "false");
+  }
+}
+
+try {
+  const savedRange = localStorage.getItem("skytemp-range");
+  if (savedRange && Object.prototype.hasOwnProperty.call(WINDOWS, savedRange)) state.range = savedRange;
+} catch (err) { /* the page still works if storage is blocked */ }
+pressRange();
+
+document.querySelector(".ranges").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || !Object.prototype.hasOwnProperty.call(WINDOWS, button.dataset.range)) return;
+  state.range = button.dataset.range;
+  try { localStorage.setItem("skytemp-range", state.range); } catch (err) { /* ignore */ }
+  pressRange();
+  render();
+});
+
+try {
+  if (localStorage.getItem("skytemp-unit") === "F") state.unit = "F";
+  const savedChart = localStorage.getItem("skytemp-mlx-chart");
+  if (savedChart === "bat" || savedChart === "temp") state.mlxChart = savedChart;
+  const savedScreen = localStorage.getItem("skytemp-bmp-chart");
+  if (savedScreen && Object.prototype.hasOwnProperty.call(bmpCharts, savedScreen)) state.bmpChart = savedScreen;
+} catch (err) { /* the page still works if storage is blocked */ }
+document.getElementById("mlx-chart").value = state.mlxChart;
+document.getElementById("mlx-chart").addEventListener("change", event => {
+  state.mlxChart = event.target.value === "bat" ? "bat" : "temp";
+  try { localStorage.setItem("skytemp-mlx-chart", state.mlxChart); } catch (err) { /* ignore */ }
+  document.getElementById("tip").style.display = "none";
+  render();
+});
+document.getElementById("bmp-chart").value = state.bmpChart;
+document.getElementById("bmp-chart").addEventListener("change", event => {
+  state.bmpChart = Object.prototype.hasOwnProperty.call(bmpCharts, event.target.value) ? event.target.value : "temp";
+  try { localStorage.setItem("skytemp-bmp-chart", state.bmpChart); } catch (err) { /* ignore */ }
+  document.getElementById("tip").style.display = "none";
+  render();
+});
+for (const item of document.querySelectorAll(".units button")) {
+  item.setAttribute("aria-pressed", item.dataset.unit === state.unit ? "true" : "false");
+}
+document.querySelector(".units").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  state.unit = button.dataset.unit;
+  try { localStorage.setItem("skytemp-unit", state.unit); } catch (err) { /* ignore */ }
+  for (const item of document.querySelectorAll(".units button")) {
+    item.setAttribute("aria-pressed", item === button ? "true" : "false");
+  }
+  render();
+});
+
+for (const canvas of [document.getElementById("mlx-plot"), document.getElementById("bmp-plot")]) {
+  canvas.addEventListener("mousemove", event => {
+    const index = nearest(canvas, event.clientX);
+    if (index == null) { document.getElementById("tip").style.display = "none"; return; }
+    showTip(canvas, index, event.clientX, event.clientY);
+  });
+  canvas.addEventListener("mouseleave", () => { document.getElementById("tip").style.display = "none"; });
+}
+
+let lastPayload = "";
+
+async function load() {
+  try {
+    const response = await fetch("../data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("data.json " + response.status);
+    const text = await response.text();
+    document.getElementById("status").textContent = "";
+    if (text !== lastPayload) {
+      lastPayload = text;
+      state.data = JSON.parse(text);
+      render();
+      return;
+    }
+    if (state.data) render();
+  } catch (err) {
+    document.getElementById("status").textContent = "The sample file did not load.";
+  }
+}
+
+function fillDeleteCounts() {
+  const mlx = state.data && state.data.mlx ? state.data.mlx.length : 0;
+  const bmp = state.data && state.data.bmp ? state.data.bmp.length : 0;
+  document.getElementById("mlx-count").textContent = `${mlx.toLocaleString("en-US")} MLX samples on this page.`;
+  document.getElementById("bmp-count").textContent = `${bmp.toLocaleString("en-US")} BMP samples on this page.`;
+}
+
+function showSettings(open) {
+  document.getElementById("settings").hidden = !open;
+  document.getElementById("readings").hidden = open;
+  document.getElementById("settings-open").setAttribute("aria-pressed", open ? "true" : "false");
+  if (open) fillDeleteCounts();
+  else if (state.data) render();
+}
+
+document.getElementById("settings-open").addEventListener("click", () => showSettings(true));
+document.getElementById("settings-close").addEventListener("click", () => showSettings(false));
+
+for (const form of document.querySelectorAll("#settings form")) {
+  const input = form.querySelector("input[name=confirm]");
+  const button = form.querySelector("button[type=submit]");
+  input.addEventListener("input", () => { button.disabled = input.value !== "yes"; });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (input.value !== "yes") return;
+    button.disabled = true;
+    const message = document.getElementById("settings-message");
+    message.classList.remove("error");
+    message.textContent = "Deleting…";
+    try {
+      const response = await fetch("../delete.php", { method: "POST", body: new FormData(form), cache: "no-store" });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.error || "The delete did not finish.");
+      const removed = result.removed || {};
+      const parts = Object.entries(removed).map(([name, count]) => `${count.toLocaleString("en-US")} ${name.toUpperCase()}`);
+      message.textContent = parts.length ? `Deleted ${parts.join(" and ")} records.` : "Deleted.";
+      input.value = "";
+      await load();
+      fillDeleteCounts();
+    } catch (err) {
+      message.classList.add("error");
+      message.textContent = err.message || "The delete did not finish.";
+      button.disabled = input.value !== "yes";
+    }
+  });
+}
+
+window.addEventListener("resize", () => { if (state.data) render(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") load();
+});
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

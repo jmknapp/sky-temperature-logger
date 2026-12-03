@@ -1,0 +1,14 @@
+[Unit]
+Description=Sky and screen logger sync
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/skytemp
+ExecStart=%h/skytemp/.venv/bin/python -m skytemp run
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

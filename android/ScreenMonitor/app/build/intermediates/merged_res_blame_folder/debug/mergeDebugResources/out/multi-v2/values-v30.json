@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.skytemp.screen.app-mergeDebugResources-42:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\jmkna\\AppData\\Local\\Temp\\cursor-sandbox-cache\\17cbe56953af202bdabf99e35fbb75a2\\gradle\\caches\\9.6.0\\transforms\\9760be08ef69c346f9e6cc6660f8045c\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

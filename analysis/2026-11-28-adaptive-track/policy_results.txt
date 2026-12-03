@@ -1,0 +1,73 @@
+Slower lengthening and a rough-sky memory, on the same synthetic morning
+Lengthen cap 3/2 instead of 2. After a rate that wants 60 s or less, ceiling 60 s for 360 s.
+Draws 16. Fast correlation times 8, 15, 30 s.
+
+-- fast correlation 8 s
+  RMSE C, mean over draws ± sd / fraction of time off by more than 1.5 C
+    all: every minute 3.44±0.12 / 0.46 | firmware 2.04±0.11 / 0.30 | slower only 1.67±0.16 / 0.24 | memory only 1.91±0.10 / 0.27 | slower and memory 1.77±0.30 / 0.23
+    A: every minute 2.05±0.09 / 0.44 | firmware 2.06±0.14 / 0.40 | slower only 1.77±0.14 / 0.32 | memory only 1.82±0.10 / 0.34 | slower and memory 1.65±0.13 / 0.28
+    B: every minute 0.07±0.00 / 0.00 | firmware 0.21±0.13 / 0.01 | slower only 0.32±0.26 / 0.02 | memory only 0.26±0.13 / 0.01 | slower and memory 0.14±0.16 / 0.00
+    C: every minute 4.92±0.19 / 0.70 | firmware 2.46±0.21 / 0.35 | slower only 1.94±0.28 / 0.28 | memory only 2.38±0.16 / 0.34 | slower and memory 2.21±0.53 / 0.31
+  samples, mean over draws
+    every minute: 314
+    firmware: 1237
+    slower only: 1619
+    memory only: 1337
+    slower and memory: 1626
+  gaps by regime for firmware and for slower+memory
+    firmware
+      A: n 193, mean 35 s, median 16 s, share at 300 s 0.01
+      B: n 14, mean 265 s, median 300 s, share at 300 s 0.81
+      C: n 1029, mean 8 s, median 5 s, share at 300 s 0.00
+    slower and memory
+      A: n 406, mean 17 s, median 10 s, share at 300 s 0.00
+      B: n 21, mean 184 s, median 202 s, share at 300 s 0.48
+      C: n 1199, mean 7 s, median 5 s, share at 300 s 0.00
+  morning RMSE lower than firmware in 14 of 16 draws (mean change -0.27 C)
+
+-- fast correlation 15 s
+  RMSE C, mean over draws ± sd / fraction of time off by more than 1.5 C
+    all: every minute 3.10±0.09 / 0.43 | firmware 1.99±0.21 / 0.28 | slower only 1.58±0.14 / 0.20 | memory only 1.79±0.13 / 0.25 | slower and memory 1.50±0.11 / 0.19
+    A: every minute 1.86±0.08 / 0.39 | firmware 2.04±0.15 / 0.39 | slower only 1.69±0.14 / 0.28 | memory only 1.76±0.13 / 0.31 | slower and memory 1.59±0.11 / 0.25
+    B: every minute 0.07±0.00 / 0.00 | firmware 0.17±0.12 / 0.01 | slower only 0.18±0.18 / 0.01 | memory only 0.24±0.17 / 0.01 | slower and memory 0.17±0.17 / 0.01
+    C: every minute 4.42±0.14 / 0.68 | firmware 2.37±0.39 / 0.33 | slower only 1.83±0.23 / 0.24 | memory only 2.19±0.24 / 0.31 | slower and memory 1.75±0.23 / 0.22
+  samples, mean over draws
+    every minute: 314
+    firmware: 1106
+    slower only: 1511
+    memory only: 1224
+    slower and memory: 1580
+  gaps by regime for firmware and for slower+memory
+    firmware
+      A: n 163, mean 42 s, median 20 s, share at 300 s 0.02
+      B: n 15, mean 254 s, median 300 s, share at 300 s 0.77
+      C: n 927, mean 9 s, median 5 s, share at 300 s 0.00
+    slower and memory
+      A: n 360, mean 19 s, median 12 s, share at 300 s 0.00
+      B: n 21, mean 185 s, median 202 s, share at 300 s 0.49
+      C: n 1199, mean 7 s, median 5 s, share at 300 s 0.00
+  morning RMSE lower than firmware in 16 of 16 draws (mean change -0.48 C)
+
+-- fast correlation 30 s
+  RMSE C, mean over draws ± sd / fraction of time off by more than 1.5 C
+    all: every minute 2.56±0.07 / 0.38 | firmware 1.71±0.13 / 0.24 | slower only 1.39±0.11 / 0.16 | memory only 1.60±0.13 / 0.21 | slower and memory 1.36±0.12 / 0.15
+    A: every minute 1.54±0.06 / 0.31 | firmware 1.86±0.13 / 0.34 | slower only 1.56±0.12 / 0.23 | memory only 1.60±0.13 / 0.26 | slower and memory 1.48±0.10 / 0.20
+    B: every minute 0.07±0.00 / 0.00 | firmware 0.27±0.22 / 0.01 | slower only 0.12±0.07 / 0.00 | memory only 0.16±0.10 / 0.00 | slower and memory 0.16±0.14 / 0.00
+    C: every minute 3.65±0.11 / 0.62 | firmware 1.95±0.25 / 0.27 | slower only 1.55±0.18 / 0.19 | memory only 1.95±0.22 / 0.27 | slower and memory 1.55±0.22 / 0.18
+  samples, mean over draws
+    every minute: 314
+    firmware: 970
+    slower only: 1344
+    memory only: 1047
+    slower and memory: 1382
+  gaps by regime for firmware and for slower+memory
+    firmware
+      A: n 128, mean 53 s, median 28 s, share at 300 s 0.03
+      B: n 14, mean 272 s, median 300 s, share at 300 s 0.82
+      C: n 827, mean 10 s, median 6 s, share at 300 s 0.00
+    slower and memory
+      A: n 281, mean 24 s, median 16 s, share at 300 s 0.00
+      B: n 19, mean 201 s, median 300 s, share at 300 s 0.54
+      C: n 1081, mean 8 s, median 5 s, share at 300 s 0.00
+  morning RMSE lower than firmware in 15 of 16 draws (mean change -0.35 C)
+

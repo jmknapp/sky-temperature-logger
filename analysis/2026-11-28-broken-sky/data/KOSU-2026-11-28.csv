@@ -1,0 +1,44 @@
+timestamp_utc,air_temp_c,dewpoint_c,rh_pct,wind_kmh,pressure_pa,sky,cloud_layers,source
+2026-11-28T12:00:00+00:00,1,-1,86,14.832,100880.52,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:05:00+00:00,1,-1,86,16.668,100880.52,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:10:00+00:00,1,-1,86,12.96,100914.38,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:15:00+00:00,1,-1,86,14.832,100914.38,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:20:00+00:00,1,0,93,16.668,100914.38,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:40:00+00:00,1,-1,86,12.96,100914.38,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:50:00+00:00,1,0,93,,100948.24,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T12:55:00+00:00,1,0,93,,100948.24,Mostly Clear,FEW@900ft,api.weather.gov
+2026-11-28T13:05:00+00:00,1,0,93,14.832,100982.11,Fog/Mist,SCT@900ft,api.weather.gov
+2026-11-28T13:35:00+00:00,2,0,87,,101049.84,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T13:45:00+00:00,2,0,87,12.96,101049.84,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T13:50:00+00:00,2,1,93,12.96,101049.84,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T13:53:00+00:00,2.2,0.6,89,18.36,101080,Fog/Mist,BKN@787ft,api.weather.gov
+2026-11-28T13:55:00+00:00,2,1,93,,101083.7,Fog/Mist,BKN@900ft,api.weather.gov
+2026-11-28T14:21:00+00:00,2.2,0.6,89,16.56,101020,Fog/Mist,BKN@984ft,api.weather.gov
+2026-11-28T14:25:00+00:00,3,1,87,16.668,101015.98,Fog/Mist,SCT@1000ft,api.weather.gov
+2026-11-28T14:29:00+00:00,2.8,1.1,89,,101050,Fog/Mist,SCT@984ft,api.weather.gov
+2026-11-28T14:30:00+00:00,3,1,87,,101049.84,Fog/Mist,SCT@1000ft,api.weather.gov
+2026-11-28T14:53:00+00:00,2.8,0.6,85,,101080,Fog/Mist,BKN@984ft,api.weather.gov
+2026-11-28T15:00:00+00:00,3,1,87,20.376,101083.7,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T15:04:00+00:00,2.8,0.6,85,20.52,101120,Fog/Mist,BKN@787ft,api.weather.gov
+2026-11-28T15:05:00+00:00,3,1,87,20.376,101083.7,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T15:25:00+00:00,3,1,87,,101083.7,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T15:40:00+00:00,3,1,87,,101083.7,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T15:45:00+00:00,3,1,87,18.504,101083.7,Fog/Mist,BKN@800ft,api.weather.gov
+2026-11-28T15:53:00+00:00,3.3,1.1,85,,101080,Fog/Mist,BKN@787ft,api.weather.gov
+2026-11-28T16:00:00+00:00,3.3,1.1,85,,101050,Fog/Mist,BKN@1116ft,api.weather.gov
+2026-11-28T16:18:00+00:00,3.9,1.7,86,,101020,Fog/Mist,SCT@1116ft BKN@12008ft,api.weather.gov
+2026-11-28T16:40:00+00:00,5,2,81,,101049.84,Partly Cloudy,SCT@1100ft SCT@11001ft,api.weather.gov
+2026-11-28T16:45:00+00:00,5,2,81,,101015.98,Mostly Cloudy,SCT@1200ft BKN@11001ft,api.weather.gov
+2026-11-28T16:50:00+00:00,6,2,76,,101015.98,Mostly Cloudy,FEW@1200ft BKN@11001ft,api.weather.gov
+2026-11-28T16:55:00+00:00,6,2,76,,100982.11,Mostly Cloudy,FEW@1400ft BKN@11001ft,api.weather.gov
+2026-11-28T17:05:00+00:00,6,2,76,20.376,101015.98,Mostly Cloudy,SCT@1600ft BKN@11001ft,api.weather.gov
+2026-11-28T17:10:00+00:00,6,2,76,,101015.98,Mostly Cloudy,FEW@1600ft BKN@11001ft,api.weather.gov
+2026-11-28T17:15:00+00:00,6,2,76,,101015.98,Mostly Cloudy,SCT@1600ft BKN@11001ft,api.weather.gov
+2026-11-28T17:20:00+00:00,6,2,76,20.376,101015.98,Mostly Cloudy,SCT@1600ft BKN@10000ft,api.weather.gov
+2026-11-28T17:25:00+00:00,6,2,76,18.504,101015.98,Partly Cloudy,SCT@1700ft,api.weather.gov
+2026-11-28T17:30:00+00:00,6,2,76,,101015.98,Partly Cloudy,SCT@1700ft,api.weather.gov
+2026-11-28T17:53:00+00:00,6.7,2.2,73,,100950,,,api.weather.gov
+2026-11-28T18:00:00+00:00,7,2,70,,100914.38,Mostly Clear,FEW@1800ft,api.weather.gov
+2026-11-28T18:05:00+00:00,7,3,76,,100948.24,Mostly Clear,FEW@1800ft,api.weather.gov
+2026-11-28T18:10:00+00:00,7,3,76,,100948.24,Clear,CLR@12501ft,api.weather.gov
+2026-11-28T18:15:00+00:00,7,3,76,,100948.24,Clear,CLR@12501ft,api.weather.gov
